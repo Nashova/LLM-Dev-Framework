@@ -90,6 +90,9 @@ como reglas que no aplican -- un checklist con ítems irrelevantes se deja de le
 - *(Solo SPA)* ¿Vas a crear una pantalla nueva? -> No modifiques el enrutador. Usa el patrón Zero-Routing registrando el módulo (`docs/03_architecture_patterns/zero-routing-frontend.md`).
 - *(Solo SPA)* ¿Vas a manejar peticiones de API? -> No uses fetch manual, usa la instancia centralizada con interceptores (`docs/03_architecture_patterns/centralized-api-interceptors.md`).
 - *(Solo SPA)* ¿La UI necesita scroll o estados de carga? -> Sigue las reglas estrictas de layout y skeleton (`docs/03_architecture_patterns/strict-ui-layout-boundaries.md` y `standardized-loading-framework.md`).
+- *(Solo UI/Frontend)* ¿Los textos visibles evitan jerga técnica y errores crudos, la estética es limpia sin clichés de IA ni emojis en controles, y verificaste visualmente en navegador real sin scrolls duplicados ni recortes? -> (`docs/03_architecture_patterns/human-crafted-ui-and-plain-copy.md` y skill `ux-design-audit`).
+- *(Solo Desktop compilado)* ¿Los recursos embebidos (íconos/manifiestos) declaran invalidación en build script, el autostart está aislado fuera de debug y verificaste el recurso directo en el binario final? -> (`docs/03_architecture_patterns/desktop-packaging-and-os-hygiene.md`).
+- *(Solo mensajería/medios privados)* ¿Los adjuntos cargan vía proxy autenticado/URL firmada y un JWT expirado responde `401` explícito? -> (`docs/03_architecture_patterns/authenticated-media-and-bridge-sync.md`).
 - ¿El archivo está marcado como PROTEGIDO en `architecture.md`? → solo agregar líneas, nunca modificar las existentes.
 - ¿Toca el schema de datos? → migración formal, nunca un script ad-hoc ni "sync automático".
 - ¿Toca un script shell? → verifica el line-ending correcto para el entorno donde va a correr (LF si corre en un container Linux, aunque se edite en Windows).

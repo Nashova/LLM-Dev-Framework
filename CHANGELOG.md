@@ -10,6 +10,20 @@ framework aplicándose a sí mismo la misma regla.
 
 ## [No liberado]
 
+### Agregado — patrones de UX natural, empaquetado desktop, medios autenticados y skill `ux-design-audit`
+
+Lecciones anonimizadas destiladas de proyectos reales con interfaz gráfica, aplicaciones de escritorio compiladas, bandejas omnicanal en tiempo real y automatización sobre túneles:
+
+- **3 patrones nuevos en [`docs/03_architecture_patterns/`](docs/03_architecture_patterns)**:
+  - [`human-crafted-ui-and-plain-copy.md`](docs/03_architecture_patterns/human-crafted-ui-and-plain-copy.md): lenguaje cotidiano sin jerga técnica ni errores crudos, eliminación de estética genérica de IA y emojis en controles, iconografía SVG uniforme, revelación progresiva, ergonomía táctil móvil y verificación visual obligatoria en navegador real.
+  - [`desktop-packaging-and-os-hygiene.md`](docs/03_architecture_patterns/desktop-packaging-and-os-hygiene.md): directivas `rerun-if-changed` para recursos/íconos embebidos, verificación directa del artefacto binario final, aislamiento de autostart fuera de debug, cero destellos de consola (`CREATE_NO_WINDOW` / APIs nativas), multipantalla hot-plug con DPI mixto y único dueño de audio, y guardas de runtime para vista previa web.
+  - [`authenticated-media-and-bridge-sync.md`](docs/03_architecture_patterns/authenticated-media-and-bridge-sync.md): proxy autenticado o URLs firmadas para medios privados en `<img>`/`<video>`, respuesta `401` estricta ante JWT expirado, sesión única compartida para puentes de mensajería, resolución canónica de identidades alternas, historial bidireccional (`fromMe`), etiquetas y salto clicable a mensajes citados.
+- **1 skill nueva**: [`skills/ux-design-audit/SKILL.md`](skills/ux-design-audit/SKILL.md) (catálogo pasa de 9 a **10 skills** y de 23 a **26 patrones**), actualizada también en [`skills/README.md`](skills/README.md), [`README.md`](README.md) y [`README.en.md`](README.en.md).
+- **Patrones reforzados**:
+  - [`strict-ui-layout-boundaries.md`](docs/03_architecture_patterns/strict-ui-layout-boundaries.md): subsección para bandejas/consolas multipanel con viewport fijo y scrolls internos independientes (`100dvh`/`h-screen` + `min-h-0`).
+  - [`proxy-dns-cache-invalidation.md`](docs/03_architecture_patterns/proxy-dns-cache-invalidation.md): nota sobre rutas explícitas de certificados (`TUNNEL_ORIGIN_CERT`) al ejecutar comandos de túnel bajo `sudo`.
+- **Checklist en [`AGENT_GUIDE.md`](AGENT_GUIDE.md)**: agregados ítems opcionales para verificación visual/copy en UI, invalidación de caché de recursos en apps desktop compiladas y proxy de medios autenticados.
+
 ### Agregado — presentación pública del repositorio y CI
 
 El repositorio pasó a ser público; esta entrada lo deja presentable y le aplica a sí mismo lo que

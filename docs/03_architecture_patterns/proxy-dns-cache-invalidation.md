@@ -15,6 +15,7 @@ En cualquier flujo de despliegue (automatizado o manual), reconstruir o recrear 
 - Después de recrear o reiniciar el contenedor subyacente, reiniciar explícitamente el proxy (`docker restart <proxy-container>` o el equivalente del stack) para forzar la limpieza de su caché DNS.
 - Un `502` inmediatamente después de un deploy no es evidencia de un bug de código — es la primera hipótesis a descartar reiniciando el proxy, antes de invertir tiempo debuggeando la aplicación.
 - Encapsular esta secuencia en el script de deploy/ship del proyecto en vez de confiar en que quien despliega se acuerde del paso manual — ver `docs/00_philosophy/why-scripts-not-instructions.md`.
+- **Gotcha con `sudo` en scripts de túneles/DNS**: cuando un script corre bajo `sudo` comandos de enrutamiento (p. ej. `cloudflared tunnel route dns`), el proceso hereda `$HOME` de `root` y falla buscando certificados en `/root/...` en lugar del usuario real. Declarar explícitamente la variable de ruta del certificado en el script (p. ej. `TUNNEL_ORIGIN_CERT`) en vez de depender de la detección automática del directorio personal.
 
 ## Ejemplo real (caso A)
 

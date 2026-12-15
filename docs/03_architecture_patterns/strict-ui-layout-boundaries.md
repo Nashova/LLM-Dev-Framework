@@ -12,6 +12,10 @@ Un LLM que se encuentra con contenido desbordando su contenedor tiende a resolve
 2. **Flexbox con `min-h-0`**: los contenedores hijos usan `flex-1 min-h-0` para respetar la altura de su padre en vez de empujar el layout hacia abajo — el gotcha clásico de Flexbox es que sin `min-h-0` un hijo con contenido largo ignora la altura del padre y fuerza el desbordamiento que se intentaba evitar.
 3. **Scroll local, no global**: las únicas áreas autorizadas para `overflow-y-auto` son contenedores de datos extensos (el cuerpo de una tabla, un visor de logs) — nunca el layout completo. Encabezados y controles quedan fijos (`sticky top-0` o fuera del contenedor con scroll).
 
+### Consolas y bandejas multipanel (viewport fijo)
+
+En bandejas de mensajería o centros de mando con múltiples columnas independientes (p. ej. lista de hilos a la izquierda y conversación/detalle a la derecha), el shell principal debe fijarse al alto del viewport (`100dvh` o `h-screen` + `overflow-hidden`) y cada columna desplazable debe declarar `flex-1 min-h-0 overflow-y-auto`. Así nunca aparece una barra de desplazamiento general de la página compitiendo con el scroll interno de los mensajes o listas.
+
 ## Regla práctica
 
 - La pantalla principal de un módulo nunca debe generar scroll global hacia abajo.

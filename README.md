@@ -36,8 +36,8 @@ No es una librería ni un generador de código: es un conjunto de **documentos, 
 | Componente | Qué es | Dónde |
 |---|---|---|
 | **Guía maestra** | Fuente única de verdad que leen todas las IAs: reglas, flujo de trabajo y definición de hecho. | [`AGENT_GUIDE.md`](AGENT_GUIDE.md) |
-| **9 skills** | Protocolos que se activan solos cuando hacen falta (verificar antes de afirmar, puerta de cambios riesgosos, auditoría previa a publicar…). | [`skills/`](skills/README.md) |
-| **23 patrones** | Patrones de arquitectura y de colaboración humano-IA, cada uno nacido de un incidente real. | [`docs/03_architecture_patterns/`](docs/03_architecture_patterns) |
+| **10 skills** | Protocolos que se activan solos cuando hacen falta (verificar antes de afirmar, puerta de cambios riesgosos, auditoría UX/visual, auditoría previa a publicar…). | [`skills/`](skills/README.md) |
+| **26 patrones** | Patrones de arquitectura, UX y operación humano-IA, cada uno nacido de un incidente real. | [`docs/03_architecture_patterns/`](docs/03_architecture_patterns) |
 | **11 plantillas** | Gobierno listo para copiar: base de conocimiento, arquitectura, seguridad de cambios, postmortem, SOP, requerimientos, plan de proyecto… | [`docs/02_governance_templates/`](docs/02_governance_templates/README.md) |
 | **7 principios** | Filosofía de colaboración humano-IA, memoria persistente y frescura de la documentación. | [`docs/00_philosophy/`](docs/00_philosophy) |
 | **8 scripts** | Operación automatizada, cada uno en **PowerShell y Bash**: mapa del proyecto, validador anti-drift, conector multi-IA, instalador de skills, safety-check, ship, cliente de PR y limpieza de codificación. | [`scripts/`](scripts/README.md) |
@@ -50,7 +50,7 @@ No es una librería ni un generador de código: es un conjunto de **documentos, 
 LLM-Dev-Framework/
 ├── AGENT_GUIDE.md                       → La guía maestra universal (Single Source of Truth para todas las IAs)
 ├── LICENSE / CHANGELOG.md               → MIT; historial de cambios del framework
-├── skills/                              → 9 skills propias que auto-disparan los protocolos del framework
+├── skills/                              → 10 skills propias que auto-disparan los protocolos del framework
 │   ├── README.md                        → Qué hace cada skill y cómo instalarlas
 │   ├── CATALOG.md                       → Catálogo curado de skills externas, con licencia verificada
 │   └── <nombre>/SKILL.md                → Una carpeta por skill (formato Agent Skills)
@@ -69,7 +69,7 @@ LLM-Dev-Framework/
 │   ├── 00_philosophy/                   → 7 principios de colaboración humano-IA, memoria y frescura
 │   ├── 01_bootstrap/                    → Checklist de arranque + guía de instalación por herramienta de IA
 │   ├── 02_governance_templates/         → 11 plantillas listas (Knowledge Base, SDD, Postmortem, SOP, REQ, PROY, CSV)
-│   └── 03_architecture_patterns/        → 23 patrones arquitectónicos probados en producción
+│   └── 03_architecture_patterns/        → 26 patrones arquitectónicos probados en producción
 └── examples/                            → 3 casos de estudio anonimizados (casos A, B y C) + una auditoría del propio framework
 ```
 
@@ -131,6 +131,7 @@ Una regla escrita en un documento de 400 líneas se lee la primera sesión y se 
 | [`ship-changes`](skills/ship-changes/SKILL.md) | se pide commitear, subir, desplegar o crear el PR: usa el pipeline del proyecto en vez de git a mano. |
 | [`small-model-handoff`](skills/small-model-handoff/SKILL.md) | se trabaja con un modelo pequeño o local: prepara la tarea para que la ejecute de forma confiable. |
 | [`pre-publication-audit`](skills/pre-publication-audit/SKILL.md) | un repo va a hacerse público o a entregarse a un tercero: audita secretos, datos de clientes e historial. |
+| [`ux-design-audit`](skills/ux-design-audit/SKILL.md) | diseñas o auditas una interfaz web, móvil o de escritorio: elimina jerga técnica, estética genérica de IA, scrolls anidados y exige inspección visual real. |
 
 ```bash
 bash scripts/install-skills.sh --list                                 # ver qué hay
@@ -148,8 +149,8 @@ Cada patrón nació de un incidente real y declara su alcance en la primera lín
 |---|---|
 | **Seguridad y control de cambios** | [`secrets-management`](docs/03_architecture_patterns/secrets-management.md) — secretos para scripts locales sin exponerlos en git · [`destructive-action-confirmation`](docs/03_architecture_patterns/destructive-action-confirmation.md) — confirmación para acciones irreversibles · [`rbac-cascade`](docs/03_architecture_patterns/rbac-cascade.md) — RBAC en cascada con fallback seguro · [`audit-logging`](docs/03_architecture_patterns/audit-logging.md) — quién hizo qué y cuándo · [`sandbox-mode-safety`](docs/03_architecture_patterns/sandbox-mode-safety.md) — un sandbox solo está probado si se probó contra un sistema real · [`incident-log-pattern`](docs/03_architecture_patterns/incident-log-pattern.md) — catálogo de incidentes reales |
 | **Documentación y memoria para IAs** | [`ai-knowledge-base-verification`](docs/03_architecture_patterns/ai-knowledge-base-verification.md) — anti-drift con citas `archivo:línea` verificables · [`verify-external-assumptions`](docs/03_architecture_patterns/verify-external-assumptions.md) — un nombre heredado es una afirmación histórica, no un hecho · [`universal-multi-ai-setup`](docs/03_architecture_patterns/universal-multi-ai-setup.md) — configuración multi-IA desde una sola fuente · [`skills-and-triggers`](docs/03_architecture_patterns/skills-and-triggers.md) — protocolos auto-disparados · [`resumable-agent-workflows`](docs/03_architecture_patterns/resumable-agent-workflows.md) — procesos largos que sobreviven una interrupción · [`requirements-to-task-pipeline`](docs/03_architecture_patterns/requirements-to-task-pipeline.md) — de requerimientos a tareas y gestores · [`encoding-and-text-hygiene`](docs/03_architecture_patterns/encoding-and-text-hygiene.md) — higiene de codificación |
-| **Datos, infraestructura y despliegue** | [`tolerant-migrations`](docs/03_architecture_patterns/tolerant-migrations.md) — migraciones para bases nuevas y legadas · [`branch-per-environment-config`](docs/03_architecture_patterns/branch-per-environment-config.md) — configuración por ambiente cuando se promueve por rama · [`proxy-dns-cache-invalidation`](docs/03_architecture_patterns/proxy-dns-cache-invalidation.md) — caché DNS del proxy tras reconstruir un contenedor · [`multi-repo-orchestrator`](docs/03_architecture_patterns/multi-repo-orchestrator.md) — repo raíz + N repos de código · [`orm-serialization-safety`](docs/03_architecture_patterns/orm-serialization-safety.md) — serialización segura con ORM · [`batch-file-validation`](docs/03_architecture_patterns/batch-file-validation.md) — validación de archivos por lotes con concurrencia |
-| **Frontend** (solo si hay SPA) | [`zero-routing-frontend`](docs/03_architecture_patterns/zero-routing-frontend.md) — sin enrutador central que editar · [`strict-ui-layout-boundaries`](docs/03_architecture_patterns/strict-ui-layout-boundaries.md) — límites de layout sin scroll global · [`standardized-loading-framework`](docs/03_architecture_patterns/standardized-loading-framework.md) — estados de carga con skeletons · [`centralized-api-interceptors`](docs/03_architecture_patterns/centralized-api-interceptors.md) — instancia HTTP única con interceptores |
+| **Datos, infraestructura y despliegue** | [`tolerant-migrations`](docs/03_architecture_patterns/tolerant-migrations.md) — migraciones para bases nuevas y legadas · [`branch-per-environment-config`](docs/03_architecture_patterns/branch-per-environment-config.md) — configuración por ambiente cuando se promueve por rama · [`proxy-dns-cache-invalidation`](docs/03_architecture_patterns/proxy-dns-cache-invalidation.md) — caché DNS del proxy tras reconstruir un contenedor y rutas con `sudo` · [`multi-repo-orchestrator`](docs/03_architecture_patterns/multi-repo-orchestrator.md) — repo raíz + N repos de código · [`orm-serialization-safety`](docs/03_architecture_patterns/orm-serialization-safety.md) — serialización segura con ORM · [`batch-file-validation`](docs/03_architecture_patterns/batch-file-validation.md) — validación de archivos por lotes con concurrencia · [`authenticated-media-and-bridge-sync`](docs/03_architecture_patterns/authenticated-media-and-bridge-sync.md) — proxy autenticado para adjuntos, `401` estricto y puentes compartidos · [`desktop-packaging-and-os-hygiene`](docs/03_architecture_patterns/desktop-packaging-and-os-hygiene.md) — build incremental de recursos, aislamiento de autostart y multipantalla hot-plug |
+| **Frontend** (solo si hay UI/SPA) | [`zero-routing-frontend`](docs/03_architecture_patterns/zero-routing-frontend.md) — sin enrutador central que editar · [`strict-ui-layout-boundaries`](docs/03_architecture_patterns/strict-ui-layout-boundaries.md) — límites de layout sin scroll global · [`standardized-loading-framework`](docs/03_architecture_patterns/standardized-loading-framework.md) — estados de carga con skeletons · [`centralized-api-interceptors`](docs/03_architecture_patterns/centralized-api-interceptors.md) — instancia HTTP única con interceptores · [`human-crafted-ui-and-plain-copy`](docs/03_architecture_patterns/human-crafted-ui-and-plain-copy.md) — estética natural, lenguaje cotidiano sin jerga y verificación visual real |
 
 ## ¿Funciona con un modelo local o pequeño?
 

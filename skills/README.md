@@ -5,7 +5,7 @@ el LLM recuerde leer un párrafo. La diferencia importa: una regla escrita en un
 se lee la primera sesión y se olvida; una skill con la descripción correcta se activa exactamente cuando
 hace falta.
 
-Estas nueve skills son **propias del framework** (MIT, sin dependencias de terceros) y codifican su
+Estas diez skills son **propias del framework** (MIT, sin dependencias de terceros) y codifican su
 filosofía en forma ejecutable. Para skills de stack específico (React, .NET, Docker…) ver
 [`CATALOG.md`](CATALOG.md), que apunta a los repos upstream sin redistribuirlos.
 
@@ -22,6 +22,7 @@ filosofía en forma ejecutable. Para skills de stack específico (React, .NET, D
 | [requirements-intake](requirements-intake) | Llega una petición de negocio sin especificar | Adivinar decisiones que sólo el negocio puede tomar |
 | [pre-publication-audit](pre-publication-audit) | Un repo privado va a volverse público | Filtrar datos de cliente o secretos en el historial |
 | [small-model-handoff](small-model-handoff) | Vas a trabajar con un modelo local o pequeño | Pedirle juicio a un modelo que no puede darlo |
+| [ux-design-audit](ux-design-audit) | Vas a diseñar, revisar o auditar la usabilidad, copy o diseño visual de una interfaz | Interfaces con jerga técnica, estética genérica de IA, scrolls anidados o recortes |
 
 Si tuvieras que instalar sólo dos: **`verify-before-claiming`** y **`safe-change-gate`**. Son las que
 atacan los dos modos de falla más caros.
