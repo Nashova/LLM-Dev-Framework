@@ -10,6 +10,10 @@ framework aplicándose a sí mismo la misma regla.
 
 ## [No liberado]
 
+### Agregado — soporte Rust en `safety-check`
+
+- **`scripts/safety-check.ps1` y `scripts/safety-check.sh`**: cuando hay archivos `.rs` modificados, ejecuta `cargo fmt --check --all` y `cargo check --quiet --all-targets` una sola vez sobre todo el cambio para mantener el chequeo en segundos (avisando sin inventar veredicto si `cargo` no está en `PATH`).
+
 ### Agregado — actualización de proceso y flujos de trabajo (lo aprendido operando con asistentes de IA)
 
 Esta actualización incorpora, ya anonimizado, lo aprendido en varios proyectos reales trabajados de punta a

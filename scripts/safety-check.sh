@@ -73,6 +73,8 @@ done < <(git ls-files -z -- '*.sh')
 # archivos modificados de ese tipo.
 py_count=0
 sh_syntax_count=0
+rs_count=0
+rs_files=()
 for f in ${CHANGED_FILES[@]+"${CHANGED_FILES[@]}"}; do
     [ -f "$f" ] || continue
     case "$f" in
@@ -90,8 +92,34 @@ for f in ${CHANGED_FILES[@]+"${CHANGED_FILES[@]}"}; do
                 failures+=("Error de sintaxis en $f -> $(echo "$out" | tail -1)")
             fi
             ;;
+        *.rs)
+            rs_count=$((rs_count + 1))
+            rs_files+=("$f")
+            ;;
     esac
 done
+
+# Rust va aparte del bucle a proposito. `cargo fmt` acepta varios archivos de una,
+# y `cargo check` se corre UNA sola vez para todo el cambio en vez de una por archivo:
+# es lo que mantiene el gate en segundos. Un gate lento no se corre, y un gate que no
+# se corre no protege nada.
+if [ "$rs_count" -gt 0 ]; then
+    if command -v cargo >/dev/null 2>&1; then
+        # Formato: rapido. Nota: `cargo fmt` trabaja por workspace, no por archivo suelto
+        # -- pasarle rutas no lo limita a ellas. Se revisa todo, que igual tarda milisegundos.
+        if ! out=$(cargo fmt --check --all 2>&1); then
+            failures+=("Formato de Rust: corre 'cargo fmt' -> $(echo "$out" | head -3 | tr '\n' ' ')")
+        fi
+        # Compilacion: check, no build. No genera binarios y es incremental,
+        # asi que con el target ya caliente tarda segundos.
+        if ! out=$(cargo check --quiet --all-targets 2>&1); then
+            failures+=("Rust no compila -> $(echo "$out" | grep -E '^error' | head -2 | tr '\n' ' ')")
+        fi
+    else
+        # Igual que con python3: sin la herramienta no se inventa un veredicto.
+        say "  !  Se modificaron $rs_count archivos .rs pero cargo no esta en PATH -- sin verificar."
+    fi
+fi
 
 # ---------- 3. Documentacion viva desincronizada (no bloqueante) ----------
 touched_signal=false
@@ -126,5 +154,5 @@ if [ ${#failures[@]} -gt 0 ]; then
     exit 1
 fi
 
-say "  OK  Safety check ($sh_count .sh tracked, $py_count .py y $sh_syntax_count .sh modificados)"
+say "  OK  Safety check ($sh_count .sh tracked, $py_count .py, $sh_syntax_count .sh y $rs_count .rs modificados)"
 exit 0

@@ -85,6 +85,36 @@ if ($pythonExe) {
     }
 }
 
+# Rust. Se corre fuera de cualquier bucle a proposito: `cargo fmt` acepta varios
+# archivos de una, y `cargo check` se corre UNA sola vez para todo el cambio en vez
+# de una por archivo. Eso es lo que mantiene el gate en segundos, y un gate lento
+# no se corre -- y un gate que no se corre no protege nada.
+$rsChanged = & git -C $repoRoot status --porcelain 2>$null |
+    Where-Object { $_ -match '\.rs$' } |
+    ForEach-Object { ($_ -replace '^...', '').Trim() } |
+    Sort-Object -Unique
+
+if ($rsChanged.Count -gt 0) {
+    $cargoExe = (Get-Command cargo -ErrorAction SilentlyContinue).Source
+    if ($cargoExe) {
+        # Formato: rapido. Nota: `cargo fmt` trabaja por workspace, no por archivo suelto
+        # -- pasarle rutas no lo limita a ellas. Se revisa todo, que igual tarda milisegundos.
+        $out = & $cargoExe fmt --check --all 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            $failures += "Formato de Rust: corre 'cargo fmt --all' -> " + (($out -split "`n" | Select-Object -First 3) -join ' ')
+        }
+        # Compilacion: check, no build. Incremental, con el target caliente son segundos.
+        $out = & $cargoExe check --quiet --all-targets 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            $errs = ($out -split "`n" | Where-Object { $_ -match '^error' } | Select-Object -First 2) -join ' '
+            $failures += "Rust no compila -> $errs"
+        }
+    } else {
+        # Igual que con python: sin la herramienta no se inventa un veredicto.
+        Write-Host "  !  Se modificaron $($rsChanged.Count) archivos .rs pero cargo no esta en PATH -- sin verificar." -ForegroundColor Yellow
+    }
+}
+
 # Ejemplo de como agregar otro lenguaje (JS/TS via esbuild, si esta disponible):
 # $jsChanged = & git -C $repoRoot status --porcelain 2>$null |
 #     Where-Object { $_ -match '\.(jsx|js|tsx|ts)$' } |
@@ -129,6 +159,6 @@ if ($failures.Count -gt 0) {
 }
 
 if (-not $Quiet) {
-    Write-Host "  OK  Safety check ($shCount .sh tracked, $($pyChanged.Count) .py modificados)" -ForegroundColor Green
+    Write-Host "  OK  Safety check ($shCount .sh tracked, $($pyChanged.Count) .py y $($rsChanged.Count) .rs modificados)" -ForegroundColor Green
 }
 exit 0
