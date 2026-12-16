@@ -17,16 +17,16 @@ suplir con estructura.
 | Reconocer que no sabe algo | Aplicar una regla explícita ya escrita |
 | Elegir entre varias reglas cuál aplica | Seguir la única regla que le pasaste |
 
-**La consecuencia de diseño**: no le pidas juicio. Convertí el juicio en estructura antes de entregarle la
-tarea. Todo lo que un modelo grande resuelve razonando, un modelo chico lo resuelve solo si vos ya lo
+**La consecuencia de diseño**: no le pidas juicio. Convierte el juicio en estructura antes de entregarle la
+tarea. Todo lo que un modelo grande resuelve razonando, un modelo chico lo resuelve solo si tú ya lo
 resolviste en la forma de la tarea.
 
 ## Las cinco transformaciones
 
 ### 1. Un paso por turno, con criterio de terminado mecánico
 
-Mal: *"Agregá autenticación al proyecto"*.
-Bien (ejemplo): *"Abrí `src/api/routes.py`. Agregá el decorador `@requires_auth` a las tres funciones que empiezan
+Mal: *"Agrega autenticación al proyecto"*.
+Bien (ejemplo): *"Abre `src/api/routes.py`. Agrega el decorador `@requires_auth` a las tres funciones que empiezan
 con `admin_`. No toques nada más. Terminaste cuando `grep -c '@requires_auth' src/api/routes.py` devuelve 3."*
 
 El criterio de terminado tiene que ser **verificable por un comando**, no por opinión. Un modelo chico no
@@ -65,7 +65,7 @@ razonamiento no puede hacer.
 
 ### 5. Verificación externa después de cada paso
 
-No le pidas que se auto-verifique — no es confiable. Verificá vos (o un script) después de cada paso, antes
+No le pidas que se auto-verifique — no es confiable. Verifica tú (o un script) después de cada paso, antes
 de darle el siguiente. Un error no detectado en el paso 2 se amplifica en los pasos 3 a 8.
 
 ## Lo que NO se le delega, nunca
@@ -87,16 +87,16 @@ Pasale esto, literalmente, sustituyendo lo que va entre corchetes:
 ```
 TAREA: [una sola acción, un solo archivo]
 ARCHIVO: [ruta exacta]
-CONTEXTO: [pegá aquí SOLO la regla o sección que aplica — 5 a 20 líneas]
+CONTEXTO: [pega aquí SOLO la regla o sección que aplica — 5 a 20 líneas]
 
-HACÉ EXACTAMENTE ESTO:
+HAZ EXACTAMENTE ESTO:
 1. [acción concreta]
 2. [acción concreta]
 
 NO HAGAS:
 - No modifiques ningún otro archivo.
 - No refactorices nada que ya funcione.
-- Si algo no está claro, escribí "NECESITO ACLARACIÓN: <qué>" y detenete. No adivines.
+- Si algo no está claro, escribe "NECESITO ACLARACIÓN: <qué>" y detente. No adivines.
 
 TERMINASTE CUANDO: [comando exacto] devuelve [resultado exacto].
 ```

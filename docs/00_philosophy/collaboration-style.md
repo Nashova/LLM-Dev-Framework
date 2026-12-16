@@ -32,7 +32,7 @@ No basta con documentar un hallazgo. Hay que documentarlo en el lugar donde algu
 
 ## 5. Las correcciones y las confirmaciones son igual de valiosas
 
-Es fácil notar cuando el usuario corrige un error ("no, así no"). Es fácil pasar por alto cuando confirma silenciosamente que un enfoque no obvio funcionó ("sí, exacto, seguí así"). Ambas son señal — la corrección evita repetir un error, la confirmación evita abandonar un enfoque válido la próxima vez que parezca "raro" sin ese contexto.
+Es fácil notar cuando el usuario corrige un error ("no, así no"). Es fácil pasar por alto cuando confirma silenciosamente que un enfoque no obvio funcionó ("sí, exacto, sigue así"). Ambas son señal — la corrección evita repetir un error, la confirmación evita abandonar un enfoque válido la próxima vez que parezca "raro" sin ese contexto.
 
 **Regla práctica:** registra ambas. Un sistema de memoria que solo acumula "no hagas esto" sin acumular también "esto funcionó, aunque no sea obvio por qué" termina siendo excesivamente conservador con el tiempo.
 

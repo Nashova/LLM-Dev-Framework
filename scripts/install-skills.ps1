@@ -189,7 +189,7 @@ function Install-Tool([string]$t) {
             }
             'generic' {
                 Write-Guarded (Join-Path $targetFull "LLM_PLAYBOOK.md") $content
-                Write-Host "  NOTA: pega este archivo como system prompt, o pasalo como contexto al modelo local." -ForegroundColor Cyan
+                Write-Host "  NOTA: pega este archivo como system prompt, o pasa ese archivo como contexto al modelo local." -ForegroundColor Cyan
             }
         }
         return

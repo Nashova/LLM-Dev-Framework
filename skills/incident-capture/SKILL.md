@@ -41,23 +41,23 @@ nuevo de "notas de troubleshooting" que nadie va a saber buscar.
 - **Regla que sale de esto:** una sola frase, en imperativo, accionable antes de actuar.
 ```
 
-El campo que más se subestima es **Síntoma**. Escribí el error textual, con el stack trace si lo hay. La
+El campo que más se subestima es **Síntoma**. Escribe el error textual, con el stack trace si lo hay. La
 próxima persona (o LLM) va a llegar buscando exactamente esa cadena; si la parafraseaste, no la encuentra.
 
 ## Después de escribir la entrada
 
-1. **¿Ya se repitió una vez?** Entonces además de la entrada, agregá un ítem de una línea al checklist de
+1. **¿Ya se repitió una vez?** Entonces además de la entrada, agrega un ítem de una línea al checklist de
    `AGENT_GUIDE.md`. Un incidente que se repitió a pesar de estar documentado es señal de que el documento
    no se leía en el momento correcto — hay que moverlo a donde sí.
 2. **¿Se repitió a pesar de estar en el checklist?** Entonces el mecanismo correcto ya no es prosa: es un
    chequeo automático (un ítem en `safety-check`, un trigger, un test). Ver
    `docs/03_architecture_patterns/skills-and-triggers.md`.
-3. **Commiteá la entrada junto con el fix**, no en un commit aparte "de documentación" que se posterga y
+3. **Incluye la entrada en el mismo commit que el fix**, no en un commit aparte "de documentación" que se posterga y
    nunca llega.
 
 ## La escalera de mecanismos
 
-Cada peldaño es más caro y más confiable. Subí solo cuando el anterior falló:
+Cada peldaño es más caro y más confiable. Sube solo cuando el anterior falló:
 
 | Falló | Siguiente mecanismo |
 |---|---|
@@ -77,7 +77,7 @@ mantenimiento que nadie pidió.
 - [ ] Hay una regla accionable de una frase.
 - [ ] Va en `change-safety.md`, no en el CHANGELOG.
 - [ ] Se commitea junto con el fix.
-- [ ] Si ya se había repetido, subí un peldaño en la escalera.
+- [ ] Si ya se había repetido, sube un peldaño en la escalera.
 
 ## Relacionado
 

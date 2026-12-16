@@ -11,7 +11,7 @@ Sin ningún mecanismo de persistencia, cada sesión nueva con un LLM empieza en 
 Un archivo único de "notas" que crece sin estructura se vuelve inmanejable rápido y mezcla cosas con ritmos de verificación muy distintos. Separar por tipo:
 
 - **Identidad/perfil del usuario** — rol, nivel de experiencia en el dominio, responsabilidades. Cambia poco.
-- **Feedback de colaboración** — correcciones ("no hagas X") **y confirmaciones** ("sí, ese enfoque no obvio funcionó, seguí así") — ver `collaboration-style.md` §5, ambas son igual de valiosas y ambas se pierden igual de fácil si no se registran deliberadamente.
+- **Feedback de colaboración** — correcciones ("no hagas X") **y confirmaciones** ("sí, ese enfoque no obvio funcionó, sigue así") — ver `collaboration-style.md` §5, ambas son igual de valiosas y ambas se pierden igual de fácil si no se registran deliberadamente.
 - **Estado de proyectos/iniciativas en curso** — quién está haciendo qué, por qué, para cuándo. Cambia rápido — cualquier fecha relativa mencionada por el usuario ("el jueves", "la semana que viene") debe guardarse convertida a fecha absoluta, porque una fecha relativa pierde sentido en cuanto se lee en una sesión futura.
 - **Punteros a sistemas externos** — dónde vive qué (el tablero de incidentes, el canal de feedback, el proyecto de tracking) — no el contenido de esos sistemas, solo dónde encontrarlo.
 

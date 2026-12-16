@@ -20,6 +20,10 @@ Orden recomendado. No es necesario completar todo antes de escribir la primera l
 - [ ] Crear (template) `Docs/03_governance_and_guidelines/CHANGELOG.md` a partir de [`changelog-template.md`](../02_governance_templates/changelog-template.md).
 - [ ] Copiar `scripts/_config.template.ps1` (o `.sh`) a (template) `scripts/_config.ps1`/`.sh` en el proyecto y llenar las variables — ver [`scripts/README.md`](../../scripts/README.md) del framework.
 - [ ] Copiar `scripts/safety-check.*` y `scripts/ship.*` (y `git-provider-pr.*`) al proyecto tal cual — no deberían necesitar edición si `_config` está bien llenado.
+- [ ] Ejecutar `scripts/setup-git-hooks.ps1` (o `.sh`) **en cada clon**: exige un work item en cada commit y bloquea el push directo a las ramas protegidas. Los hooks no se heredan al clonar, así que es el primer paso de cualquier persona nueva (ver [`traceable-change-flow.md`](../04_workflows/traceable-change-flow.md)).
+- [ ] Decidir el gestor de trabajo (work items) y las políticas de rama protegida **antes** del primer PR: ver [`protected-branch-policies.md`](../04_workflows/protected-branch-policies.md) y [`work-items-and-estimation.md`](../04_workflows/work-items-and-estimation.md). Sin work item enlazado no hay trazabilidad.
+- [ ] Decidir cómo se promueven los cambios entre ambientes (ver [`release-promotion.md`](../04_workflows/release-promotion.md)) y si habrá pipeline automático o pruebas completas en local ([`ci-pipeline-decisions.md`](../04_workflows/ci-pipeline-decisions.md)).
+- [ ] Declarar en la guía de entrada el idioma y el tono (una sola vez) y la regla de autorización por acción: qué puede hacer el asistente sin preguntar y qué no ([`authorization-and-autonomy.md`](../00_philosophy/authorization-and-autonomy.md)).
 - [ ] Crear `.gitignore` con, como mínimo, el directorio de secretos locales excluido (`.local/` o el nombre que se use) — ver [`secrets-management.md`](../03_architecture_patterns/secrets-management.md).
 - [ ] Crear `.local/secrets.template.json` (SÍ trackeado, con valores de ejemplo) documentando qué claves va a necesitar cada persona que clone el repo y quiera correr los scripts.
 
@@ -29,6 +33,12 @@ Orden recomendado. No es necesario completar todo antes de escribir la primera l
 - [ ] Si hay una base de datos con migraciones, seguir [`tolerant-migrations.md`](../03_architecture_patterns/tolerant-migrations.md) desde la primera migración.
 - [ ] Si el proyecto va a tener un modo sandbox/de pruebas que aísla side-effects reales (archivos, correos, llamados externos) — diseñarlo siguiendo [`sandbox-mode-safety.md`](../03_architecture_patterns/sandbox-mode-safety.md) desde el principio, y probarlo explícitamente contra un sistema real de solo lectura antes de confiar en que aísla de verdad, no solo contra datos ficticios.
 - [ ] Antes de emprender cualquier tarea larga guiada por LLM de varios pasos (una auditoría, una migración de datos por etapas) que pueda cruzar un límite de sesión/contexto — leer [`resumable-agent-workflows.md`](../03_architecture_patterns/resumable-agent-workflows.md) y estructurarla con un archivo de progreso desde el primer paso, no después de la primera interrupción.
+- [ ] Mantener la guía de entrada corta (se paga en cada sesión): el detalle va en documentos aparte con un «si te preguntan X, lee Y» ([`llm-entry-file-design.md`](../03_architecture_patterns/llm-entry-file-design.md), [`token-economy-and-context.md`](../00_philosophy/token-economy-and-context.md)).
+- [ ] Antes de leer un archivo grande, mapearlo con `scripts/file-map.py`; ejecutar los comandos ruidosos con `scripts/compact-run.*`.
+- [ ] Si el proyecto tiene reglas de diseño decididas (colores, layout, patrones prohibidos), codificarlas en un linter con línea base con `scripts/ratchet.py` ([`ratchet-linter-baseline.md`](../03_architecture_patterns/ratchet-linter-baseline.md)) en vez de repetirlas en la guía.
+- [ ] Marcar los archivos que un asistente nunca debe reescribir ([`protected-files-protocol.md`](../03_architecture_patterns/protected-files-protocol.md)).
+- [ ] Si hay login de usuarios o ejecución remota, revisar [`session-and-token-security.md`](../03_architecture_patterns/session-and-token-security.md); si hay tareas en segundo plano, [`background-jobs-heartbeat.md`](../03_architecture_patterns/background-jobs-heartbeat.md).
+- [ ] Para construir un módulo o pantalla nueva, seguir [`new-module-playbook.md`](../04_workflows/new-module-playbook.md).
 - [ ] El primer incidente real que rompa algo (va a pasar) documentarlo en `change-safety.md` de inmediato, con el formato de la plantilla — no esperar a "cuando haya varios para documentarlos juntos".
 - [ ] Correr `ship.ps1`/`.sh` en vez de `git add`/`git commit`/`git push` manuales desde el primer commit — establecer el hábito temprano es mucho más fácil que migrar a él después de semanas de commits manuales.
 - [ ] Correr `scripts/get-project-map.ps1`/`.sh` al inicio de cada sesión con el LLM (o al cambiar de contexto) — es la forma más barata de darle estado real del repo en vez de que lo intuya.
@@ -39,6 +49,10 @@ Orden recomendado. No es necesario completar todo antes de escribir la primera l
 - [ ] Escribir (template) `scripts/deploy.ps1`/`.sh` con la lógica específica de la infraestructura elegida (no está en este framework — es 100% específico de cada proyecto). `ship.ps1`/`.sh` lo va a invocar automáticamente si existe y se pasa `-Deploy`/`--deploy`.
 - [ ] Escribir (template) `scripts/status.ps1`/`.sh` — un diagnóstico de una sola invocación que confirme si el ambiente está sano (contenedores/procesos corriendo, healthcheck responde, logs recientes sin errores). Ver `docs/00_philosophy/why-scripts-not-instructions.md` para por qué esto vale la pena como script y no como instrucción reconstruida cada vez.
 - [ ] Si el ambiente de despliegue es un host **compartido con otros proyectos/equipos** (no dedicado), documentarlo explícitamente en `architecture.md` — es la causa más común y menos obvia de incidentes de infraestructura difíciles de diagnosticar (ver `examples/case-study-admin-console.md`).
+- [ ] Leer [`deployment-hazards-catalog.md`](../03_architecture_patterns/deployment-hazards-catalog.md) y, si el host es compartido, [`shared-host-operations.md`](../03_architecture_patterns/shared-host-operations.md), **antes** del primer despliegue real.
+- [ ] Tomar un baseline antes de tocar infraestructura, el esquema o el arranque, y ensayar el rollback ([`backup-baseline-rollback.md`](../04_workflows/backup-baseline-rollback.md)).
+- [ ] Definir la validación posterior al despliegue ([`post-release-validation.md`](../04_workflows/post-release-validation.md)): versión contra rama, código en el contenedor, salud y logs.
+- [ ] Si las tareas programadas tienen efectos secundarios, que nazcan **inactivas** y la primera corrida la haga el dueño ([`scheduled-tasks-with-side-effects.md`](../03_architecture_patterns/scheduled-tasks-with-side-effects.md)).
 - [ ] Confirmar que el flujo completo de `ship.ps1`/`.sh -Deploy` (o `--deploy`) funciona de punta a punta al menos una vez, con un cambio trivial, antes de confiar en él para cambios reales.
 
 ## Cuando el primer Pull Request real esté por crearse
@@ -56,6 +70,15 @@ Orden recomendado. No es necesario completar todo antes de escribir la primera l
 - [ ] Si `architecture.md` empieza a tener secciones de cientos de líneas por dominio y encontrar algo específico requiere buscar en todo el archivo — leer [`docs/00_philosophy/two-tier-documentation.md`](../00_philosophy/two-tier-documentation.md) y considerar partir en una base de conocimiento operativa separada usando [`docs/02_governance_templates/ai-knowledge-base-template.md`](../02_governance_templates/ai-knowledge-base-template.md).
 - [ ] Si el cliente/negocio empieza a pedir cambios con más frecuencia de la que se pueden mantener en la cabeza, y ni `change-safety.md` (incidentes) ni `CHANGELOG.md` (entregado) son el lugar correcto para registrarlos — dar de alta [`docs/02_governance_templates/requirements-tracking-template.md`](../02_governance_templates/requirements-tracking-template.md).
 - [ ] Si algún checklist item de `AGENT_GUIDE.md` (o alguna entrada de `change-safety.md`) ya se olvidó/violó más de una vez a pesar de estar escrito, y la herramienta de IA del equipo soporta protocolos auto-disparados (skills, reglas por archivo, instrucciones por ruta) — considerar promoverlo, ver [`docs/03_architecture_patterns/skills-and-triggers.md`](../03_architecture_patterns/skills-and-triggers.md).
+
+## Cuando el proyecto ya está en producción y tiene usuarios
+
+- [ ] Diagnosticar los reportes de producción en solo lectura y con evidencia ([`production-incident-diagnosis.md`](../04_workflows/production-incident-diagnosis.md)); registrar los hallazgos del dominio en la base de conocimiento en el mismo commit ([`knowledge-base-operations.md`](../04_workflows/knowledge-base-operations.md)).
+- [ ] Antes de liberar, correr la aceptación ([`acceptance-testing-pre-production.md`](../04_workflows/acceptance-testing-pre-production.md)) y comunicar los cambios ([`release-communications.md`](../04_workflows/release-communications.md)).
+- [ ] Si se migra un framework de UI o se reescribe una lógica, demostrar equivalencia ([`ui-parity-testing.md`](../04_workflows/ui-parity-testing.md), [`equivalence-testing.md`](../04_workflows/equivalence-testing.md)).
+- [ ] Mantener el control de sprint y la sincronización con el tablero ([`sprint-control.md`](../04_workflows/sprint-control.md), [`tracker-sync.md`](../04_workflows/tracker-sync.md)).
+- [ ] Tener un manual de usuario con proceso de versionado ([`user-manuals-process.md`](../04_workflows/user-manuals-process.md)) y un onboarding que funcione en frío ([`onboarding-new-developer.md`](../04_workflows/onboarding-new-developer.md)).
+- [ ] Revisar periódicamente el catálogo de incidentes del framework ([`incident-catalog.md`](../05_reference/incident-catalog.md)) contra tu propio `change-safety.md`.
 
 ## Señal de que el framework está funcionando
 

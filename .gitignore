@@ -22,3 +22,7 @@ Thumbs.db
 
 # Respaldos que generan bootstrap-ai y sanitize-encoding
 *.bak
+
+# Python bytecode generado localmente
+__pycache__/
+*.pyc

@@ -25,6 +25,7 @@ No es una librería ni un generador de código: es un conjunto de **documentos, 
 - [Inicio rápido](#inicio-rápido)
 - [Skills: los protocolos que se disparan solos](#skills-los-protocolos-que-se-disparan-solos)
 - [Patrones de arquitectura](#patrones-de-arquitectura)
+- [Flujos de trabajo y referencia](#flujos-de-trabajo-y-referencia)
 - [¿Funciona con un modelo local o pequeño?](#funciona-con-un-modelo-local-o-pequeño)
 - [De dónde sale esto](#de-dónde-sale-esto)
 - [Cómo se consume este repo](#cómo-se-consume-este-repo)
@@ -36,12 +37,14 @@ No es una librería ni un generador de código: es un conjunto de **documentos, 
 | Componente | Qué es | Dónde |
 |---|---|---|
 | **Guía maestra** | Fuente única de verdad que leen todas las IAs: reglas, flujo de trabajo y definición de hecho. | [`AGENT_GUIDE.md`](AGENT_GUIDE.md) |
-| **10 skills** | Protocolos que se activan solos cuando hacen falta (verificar antes de afirmar, puerta de cambios riesgosos, auditoría UX/visual, auditoría previa a publicar…). | [`skills/`](skills/README.md) |
-| **26 patrones** | Patrones de arquitectura, UX y operación humano-IA, cada uno nacido de un incidente real. | [`docs/03_architecture_patterns/`](docs/03_architecture_patterns) |
-| **11 plantillas** | Gobierno listo para copiar: base de conocimiento, arquitectura, seguridad de cambios, postmortem, SOP, requerimientos, plan de proyecto… | [`docs/02_governance_templates/`](docs/02_governance_templates/README.md) |
-| **7 principios** | Filosofía de colaboración humano-IA, memoria persistente y frescura de la documentación. | [`docs/00_philosophy/`](docs/00_philosophy) |
-| **8 scripts** | Operación automatizada, cada uno en **PowerShell y Bash**: mapa del proyecto, validador anti-drift, conector multi-IA, instalador de skills, safety-check, ship, cliente de PR y limpieza de codificación. | [`scripts/`](scripts/README.md) |
-| **3 casos de estudio** | Sistemas reales, publicados **anonimizados**: de ahí salen los patrones. | [`examples/`](examples) |
+| **23 skills** | Protocolos que se activan solos cuando hacen falta (verificar antes de afirmar, puerta de cambios riesgosos, auditoría UX/visual, economía de contexto, límites de autorización…). | [`skills/`](skills/README.md) |
+| **51 patrones** | Patrones de arquitectura, UX, seguridad y operación humano-IA, cada uno nacido de un incidente real. | [`docs/03_architecture_patterns/`](docs/03_architecture_patterns) |
+| **23 flujos de trabajo** | Playbooks operativos paso a paso por situación: trazabilidad, PRs, promoción entre ambientes, diagnóstico de producción, pruebas comparativas… | [`docs/04_workflows/`](docs/04_workflows/README.md) |
+| **Referencia e incidentes** | Catálogo de 292 incidentes anonimizados, lecciones curadas por tema y glosario unificado. | [`docs/05_reference/`](docs/05_reference/lessons-by-theme.md) |
+| **35 plantillas** | Gobierno listo para copiar: discovery, SDD, aceptación, auditoría, postmortem, SOP, handoff, prompt de arranque, work items… | [`docs/02_governance_templates/`](docs/02_governance_templates/README.md) |
+| **11 principios** | Filosofía de colaboración humano-IA, límites de autonomía, reporte honesto, economía de contexto y continuidad de sesión. | [`docs/00_philosophy/`](docs/00_philosophy) |
+| **Scripts y hooks** | 13 pares en **PowerShell y Bash** + 3 herramientas en **Python** (`file-map`, `patchlib`, `ratchet`) + 2 hooks Git (`commit-msg`, `pre-push`). | [`scripts/`](scripts/README.md) |
+| **Casos de estudio** | 5 casos reales publicados **anonimizados** (casos A–E + apéndice A) y una auto-auditoría del framework. | [`examples/`](examples) |
 
 <details>
 <summary>Ver el árbol completo del repositorio</summary>
@@ -50,11 +53,11 @@ No es una librería ni un generador de código: es un conjunto de **documentos, 
 LLM-Dev-Framework/
 ├── AGENT_GUIDE.md                       → La guía maestra universal (Single Source of Truth para todas las IAs)
 ├── LICENSE / CHANGELOG.md               → MIT; historial de cambios del framework
-├── skills/                              → 10 skills propias que auto-disparan los protocolos del framework
+├── skills/                              → 23 skills propias que auto-disparan los protocolos del framework
 │   ├── README.md                        → Qué hace cada skill y cómo instalarlas
 │   ├── CATALOG.md                       → Catálogo curado de skills externas, con licencia verificada
 │   └── <nombre>/SKILL.md                → Una carpeta por skill (formato Agent Skills)
-├── scripts/                             → Herramientas operativas automatizadas (PowerShell + Bash)
+├── scripts/                             → Herramientas operativas automatizadas (PowerShell + Bash + Python)
 │   ├── README.md                        → Qué hace cada script, sus flags y sus dependencias
 │   ├── _config.template.ps1 / .sh       → Plantilla de configuración por proyecto (cópiala como _config.*)
 │   ├── get-project-map.ps1 / .sh        → Mapa mental instantáneo: ramas, dirty files, métricas y puertos
@@ -64,13 +67,23 @@ LLM-Dev-Framework/
 │   ├── sanitize-encoding.ps1 / .sh      → Limpieza de mojibake y caracteres de control XML
 │   ├── safety-check.ps1 / .sh           → Verificación de sintaxis, line-endings y doc viva
 │   ├── git-provider-pr.ps1 / .sh        → Crea PR/MR vía API REST (GitHub/GitLab/Azure DevOps/Bitbucket)
-│   └── ship.ps1 / .sh                   → Pipeline de commit, test, deploy y PR
+│   ├── ship.ps1 / .sh                   → Pipeline de commit, test, deploy y PR
+│   ├── file-map.py / patchlib.py        → Mapa por tramos de archivos grandes y parches por ancla única
+│   ├── ratchet.py                       → Linter con línea base (congela deuda existente, bloquea lo nuevo)
+│   ├── compact-run.ps1 / .sh            → Ejecución compacta de comandos ruidosos
+│   ├── release-diff.ps1 / .sh           → Diferencias antes de promover ramas entre ambientes
+│   ├── repo-sync-check.ps1 / .sh        → Estado de sincronización de repos sin mutar ramas
+│   ├── run-remote.ps1 / .sh             → Ejecución remota segura por stdin sin comillas en argumentos
+│   ├── setup-git-hooks.ps1 / .sh        → Instala los hooks locales commit-msg y pre-push
+│   └── hooks/                           → commit-msg (work item obligatorio) y pre-push (ramas protegidas)
 ├── docs/
-│   ├── 00_philosophy/                   → 7 principios de colaboración humano-IA, memoria y frescura
+│   ├── 00_philosophy/                   → 11 principios de colaboración humano-IA, autonomía y contexto
 │   ├── 01_bootstrap/                    → Checklist de arranque + guía de instalación por herramienta de IA
-│   ├── 02_governance_templates/         → 11 plantillas listas (Knowledge Base, SDD, Postmortem, SOP, REQ, PROY, CSV)
-│   └── 03_architecture_patterns/        → 26 patrones arquitectónicos probados en producción
-└── examples/                            → 3 casos de estudio anonimizados (casos A, B y C) + una auditoría del propio framework
+│   ├── 02_governance_templates/         → 35 plantillas listas + catálogo por flujo
+│   ├── 03_architecture_patterns/        → 51 patrones arquitectónicos, de UX y operación en producción
+│   ├── 04_workflows/                    → 23 flujos de trabajo operativos + índice por situación
+│   └── 05_reference/                    → Catálogo de incidentes (292 entradas), lecciones por tema y glosario
+└── examples/                            → 5 casos de estudio anonimizados (A–E + apéndice A) + auto-auditoría
 ```
 
 </details>
@@ -132,6 +145,19 @@ Una regla escrita en un documento de 400 líneas se lee la primera sesión y se 
 | [`small-model-handoff`](skills/small-model-handoff/SKILL.md) | se trabaja con un modelo pequeño o local: prepara la tarea para que la ejecute de forma confiable. |
 | [`pre-publication-audit`](skills/pre-publication-audit/SKILL.md) | un repo va a hacerse público o a entregarse a un tercero: audita secretos, datos de clientes e historial. |
 | [`ux-design-audit`](skills/ux-design-audit/SKILL.md) | diseñas o auditas una interfaz web, móvil o de escritorio: elimina jerga técnica, estética genérica de IA, scrolls anidados y exige inspección visual real. |
+| [`production-readonly-diagnosis`](skills/production-readonly-diagnosis/SKILL.md) | diagnosticas un fallo en producción sin mutar el entorno y documentas el método. |
+| [`release-promotion`](skills/release-promotion/SKILL.md) | vas a promover una rama de ambiente, liberar cambios o aplicar un hotfix. |
+| [`ui-parity-validation`](skills/ui-parity-validation/SKILL.md) | validas una migración o rediseño comparando la UI nueva contra la versión anterior con métricas. |
+| [`session-handoff`](skills/session-handoff/SKILL.md) | cierras o retomas una sesión entre humanos o modelos sin perder contexto ni filtrar secretos. |
+| [`token-economy`](skills/token-economy/SKILL.md) | vas a leer archivos grandes (`file-map.py`) o ejecutar comandos largos (`compact-run`) cuidando el contexto. |
+| [`work-item-hygiene`](skills/work-item-hygiene/SKILL.md) | creas o actualizas work items y tareas en un gestor evitando IDs inventados o incoherencias de estado. |
+| [`pr-flow`](skills/pr-flow/SKILL.md) | abres, revisas, fusionas o completas Pull Requests respetando ramas protegidas y dependencias. |
+| [`knowledge-capture`](skills/knowledge-capture/SKILL.md) | documentas hallazgos nuevos o reglas de dominio verificables antes de que se pierdan. |
+| [`acceptance-testing`](skills/acceptance-testing/SKILL.md) | preparas pruebas de aceptación y criterios Go/No-go por escrito antes de pasar a producción. |
+| [`discovery-first`](skills/discovery-first/SKILL.md) | llega una iniciativa grande o ambigua: descubres requisitos reales antes de diseñar o construir. |
+| [`backup-before-risk`](skills/backup-before-risk/SKILL.md) | ejecutas migraciones o cambios riesgosos exigiendo respaldo restaurable y rollback ensayado. |
+| [`windows-shell-safety`](skills/windows-shell-safety/SKILL.md) | ejecutas scripts o comandos con comillas/rutas en PowerShell 5.1, Git Bash o terminales Windows. |
+| [`authorization-boundaries`](skills/authorization-boundaries/SKILL.md) | vas a tocar producción, desplegar, borrar o escribir en gestores externos: valida alcance explícito. |
 
 ```bash
 bash scripts/install-skills.sh --list                                 # ver qué hay
@@ -150,7 +176,14 @@ Cada patrón nació de un incidente real y declara su alcance en la primera lín
 | **Seguridad y control de cambios** | [`secrets-management`](docs/03_architecture_patterns/secrets-management.md) — secretos para scripts locales sin exponerlos en git · [`destructive-action-confirmation`](docs/03_architecture_patterns/destructive-action-confirmation.md) — confirmación para acciones irreversibles · [`rbac-cascade`](docs/03_architecture_patterns/rbac-cascade.md) — RBAC en cascada con fallback seguro · [`audit-logging`](docs/03_architecture_patterns/audit-logging.md) — quién hizo qué y cuándo · [`sandbox-mode-safety`](docs/03_architecture_patterns/sandbox-mode-safety.md) — un sandbox solo está probado si se probó contra un sistema real · [`incident-log-pattern`](docs/03_architecture_patterns/incident-log-pattern.md) — catálogo de incidentes reales |
 | **Documentación y memoria para IAs** | [`ai-knowledge-base-verification`](docs/03_architecture_patterns/ai-knowledge-base-verification.md) — anti-drift con citas `archivo:línea` verificables · [`verify-external-assumptions`](docs/03_architecture_patterns/verify-external-assumptions.md) — un nombre heredado es una afirmación histórica, no un hecho · [`universal-multi-ai-setup`](docs/03_architecture_patterns/universal-multi-ai-setup.md) — configuración multi-IA desde una sola fuente · [`skills-and-triggers`](docs/03_architecture_patterns/skills-and-triggers.md) — protocolos auto-disparados · [`resumable-agent-workflows`](docs/03_architecture_patterns/resumable-agent-workflows.md) — procesos largos que sobreviven una interrupción · [`requirements-to-task-pipeline`](docs/03_architecture_patterns/requirements-to-task-pipeline.md) — de requerimientos a tareas y gestores · [`encoding-and-text-hygiene`](docs/03_architecture_patterns/encoding-and-text-hygiene.md) — higiene de codificación |
 | **Datos, infraestructura y despliegue** | [`tolerant-migrations`](docs/03_architecture_patterns/tolerant-migrations.md) — migraciones para bases nuevas y legadas · [`branch-per-environment-config`](docs/03_architecture_patterns/branch-per-environment-config.md) — configuración por ambiente cuando se promueve por rama · [`proxy-dns-cache-invalidation`](docs/03_architecture_patterns/proxy-dns-cache-invalidation.md) — caché DNS del proxy tras reconstruir un contenedor y rutas con `sudo` · [`multi-repo-orchestrator`](docs/03_architecture_patterns/multi-repo-orchestrator.md) — repo raíz + N repos de código · [`orm-serialization-safety`](docs/03_architecture_patterns/orm-serialization-safety.md) — serialización segura con ORM · [`batch-file-validation`](docs/03_architecture_patterns/batch-file-validation.md) — validación de archivos por lotes con concurrencia · [`authenticated-media-and-bridge-sync`](docs/03_architecture_patterns/authenticated-media-and-bridge-sync.md) — proxy autenticado para adjuntos, `401` estricto y puentes compartidos · [`desktop-packaging-and-os-hygiene`](docs/03_architecture_patterns/desktop-packaging-and-os-hygiene.md) — build incremental de recursos, aislamiento de autostart y multipantalla hot-plug |
-| **Frontend** (solo si hay UI/SPA) | [`zero-routing-frontend`](docs/03_architecture_patterns/zero-routing-frontend.md) — sin enrutador central que editar · [`strict-ui-layout-boundaries`](docs/03_architecture_patterns/strict-ui-layout-boundaries.md) — límites de layout sin scroll global · [`standardized-loading-framework`](docs/03_architecture_patterns/standardized-loading-framework.md) — estados de carga con skeletons · [`centralized-api-interceptors`](docs/03_architecture_patterns/centralized-api-interceptors.md) — instancia HTTP única con interceptores · [`human-crafted-ui-and-plain-copy`](docs/03_architecture_patterns/human-crafted-ui-and-plain-copy.md) — estética natural, lenguaje cotidiano sin jerga y verificación visual real |
+| **Frontend** (solo si hay UI/SPA) | [`zero-routing-frontend`](docs/03_architecture_patterns/zero-routing-frontend.md) — sin enrutador central que editar · [`strict-ui-layout-boundaries`](docs/03_architecture_patterns/strict-ui-layout-boundaries.md) — límites de layout sin scroll global · [`standardized-loading-framework`](docs/03_architecture_patterns/standardized-loading-framework.md) — estados de carga con skeletons · [`centralized-api-interceptors`](docs/03_architecture_patterns/centralized-api-interceptors.md) — instancia HTTP única con interceptores · [`human-crafted-ui-and-plain-copy`](docs/03_architecture_patterns/human-crafted-ui-and-plain-copy.md) — estética natural, lenguaje cotidiano sin jerga y verificación visual real · [`ui-design-rules-as-code`](docs/03_architecture_patterns/ui-design-rules-as-code.md) — reglas visuales en código |
+
+Además, [`docs/03_architecture_patterns/`](docs/03_architecture_patterns) reúne **51 patrones en total**, sumando piezas operativas y de entrega continua como [`ratchet-linter-baseline`](docs/03_architecture_patterns/ratchet-linter-baseline.md), [`silent-failure-antipatterns`](docs/03_architecture_patterns/silent-failure-antipatterns.md), [`save-status-zero-verification`](docs/03_architecture_patterns/save-status-zero-verification.md), [`deployment-hazards-catalog`](docs/03_architecture_patterns/deployment-hazards-catalog.md), [`session-and-token-security`](docs/03_architecture_patterns/session-and-token-security.md), [`windows-shell-pitfalls`](docs/03_architecture_patterns/windows-shell-pitfalls.md) y más.
+
+## Flujos de trabajo y referencia
+
+- **23 flujos de trabajo por situación** ([`docs/04_workflows/README.md`](docs/04_workflows/README.md)): desde discovery (`discovery-stage`), cambio trazable (`traceable-change-flow`), revisión de PR (`pr-review-and-merge`), promoción entre ambientes (`release-promotion`) y diagnóstico de producción en solo lectura (`production-incident-diagnosis`), hasta paridad de UI (`ui-parity-testing`), respaldo/rollback (`backup-baseline-rollback`) y control de sprint (`sprint-control`).
+- **Base de referencia** (`docs/05_reference/`): [`incident-catalog.md`](docs/05_reference/incident-catalog.md) (292 incidentes reales anonimizados agrupados en 12 temas), [`lessons-by-theme.md`](docs/05_reference/lessons-by-theme.md) (reglas de mayor retorno por área) y [`glossary.md`](docs/05_reference/glossary.md).
 
 ## ¿Funciona con un modelo local o pequeño?
 
@@ -162,11 +195,13 @@ Lo que recomendamos es el modelo híbrido: un modelo grande descompone y revisa,
 
 ## De dónde sale esto
 
-Nace de destilar la experiencia real en tres sistemas de escala, stack y problemática radicalmente distintas. Los tres casos se publican **anonimizados** — sin nombres de sistema, cliente, sector, infraestructura ni identificadores internos — porque lo único reusable es el mecanismo del incidente y la regla que nació de él.
+Nace de destilar la experiencia real en varios sistemas de escala, stack y problemática radicalmente distintas, y de las sesiones de trabajo con asistentes de IA que los construyeron y operaron. Los casos se publican **anonimizados** — sin nombres de sistema, cliente, sector, infraestructura ni identificadores internos — porque lo único reusable es el mecanismo del incidente y la regla que nació de él.
 
-1. **Caso A — consola administrativa interna** (backend Python + SPA sobre contenedores detrás de un proxy reverso). Originó los patrones de seguridad en despliegues, catálogo de incidentes, RBAC granular y scripts sin dependencia de CLIs externos. Ver [`examples/case-study-admin-console.md`](examples/case-study-admin-console.md).
+1. **Caso A — consola administrativa interna** (backend Python + SPA sobre contenedores detrás de un proxy reverso). Originó los patrones de seguridad en despliegues, catálogo de incidentes, RBAC granular y scripts sin dependencia de CLIs externos. Ver [`examples/case-study-admin-console.md`](examples/case-study-admin-console.md) y su [apéndice de operación posterior](examples/case-study-admin-console-addendum.md).
 2. **Caso B — ecosistema multi-repo en un sector regulado** (backend MVC + SPA + dos motores de reportes, media docena de repos independientes). Aportó la base de conocimiento verificable en dos niveles, la gestión de configuración por ambiente, el mapa mental instantáneo, la memoria persistente entre sesiones y el pipeline formal de requerimientos a tareas. Ver [`examples/case-study-multi-repo-ecosystem.md`](examples/case-study-multi-repo-ecosystem.md).
 3. **Caso C — motor de validación y ruteo por lotes** (aplicación de consola sobre un runtime compilado, con concurrencia entre instancias). Aportó los patrones de aislamiento sandbox estricto, verificación de asunciones externas, validación por lotes con lock optimista y sincronización multi-agente. Ver [`examples/case-study-batch-engine.md`](examples/case-study-batch-engine.md).
+4. **Caso D — promoción entre ambientes en un ecosistema multi-repo** (ramas por ambiente, ramas protegidas, liberaciones y hotfixes en cadena). Aportó los flujos de promoción, revisión y fusión de PR y control de sprint. Ver [`examples/case-study-environment-promotion-ecosystem.md`](examples/case-study-environment-promotion-ecosystem.md).
+5. **Caso E — migración de framework de interfaz con pruebas comparativas** (dos versiones paralelas validadas contra datos reales). Aportó la paridad de UI medida, el diagnóstico en solo lectura y las pruebas de equivalencia. Ver [`examples/case-study-ui-framework-migration.md`](examples/case-study-ui-framework-migration.md).
 
 Además, [`examples/case-study-self-audit.md`](examples/case-study-self-audit.md) documenta cómo el framework se auditó a sí mismo.
 
@@ -194,7 +229,7 @@ El framework **no se instala ni se agrega como dependencia**. Hay tres formas v�
 
 - **PowerShell 5.1+** (Windows) o **Bash 4+** (Linux/macOS/WSL) — cada script existe en ambos sabores.
 - **git** en el `PATH`.
-- Para los scripts `.sh`: `curl` y `python3` (para parsear el JSON de las APIs de git sin depender de `jq`).
+- **Python 3.8+** (sin dependencias externas) para `file-map.py`, `patchlib.py`, `ratchet.py`, así como `python3` + `curl` para los scripts `.sh` de PR/ship y `sanitize-encoding.sh`.
 - Opcional: `gh` CLI. Si no está instalado, `git-provider-pr` usa la API REST directamente.
 
 **Calidad.** El framework se aplica a sí mismo lo que predica: la [integración continua](.github/workflows/ci.yml) corre en cada cambio su propio `safety-check` y su validador anti-drift de citas `archivo:línea` (en Bash y en Windows PowerShell 5.1), exige que cada script tenga su gemelo `.ps1`/`.sh`, que los `.ps1` sean ASCII puro y que ningún enlace relativo de la documentación esté roto.

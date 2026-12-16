@@ -13,12 +13,12 @@ interno.
 ## Regla que gobierna todo lo demás
 
 **Editar los archivos no borra nada del historial.** Si un nombre de cliente estuvo en un commit que ya
-se pusheó, sigue ahí y es recuperable con `git log -p`, por más que el archivo actual esté limpio. Decidí
+se pusheó, sigue ahí y es recuperable con `git log -p`, por más que el archivo actual esté limpio. Decide
 qué hacer con el historial **antes** de publicar, no después.
 
 ## Fase 1 — Barrido de confidencialidad
 
-Buscá en **todos los archivos y todos los commits**, no solo en el árbol actual:
+Busca en **todos los archivos y todos los commits**, no solo en el árbol actual:
 
 ```bash
 git grep -i -E '<patron>' $(git rev-list --all)
@@ -26,7 +26,7 @@ git grep -i -E '<patron>' $(git rev-list --all)
 
 Qué buscar, en orden de gravedad:
 
-1. **Secretos**: tokens, PATs, passwords, connection strings, claves privadas. Si encontrás uno,
+1. **Secretos**: tokens, PATs, passwords, connection strings, claves privadas. Si encuentras uno,
    **rotalo** — es lo único que invalida de verdad lo que ya quedó expuesto.
 2. **Nombres propios**: clientes, empresas, sistemas internos, personas, correos, handles.
 3. **Giro del negocio**: el sector combinado con el stack y la topología es huella digital suficiente
@@ -60,9 +60,9 @@ El objetivo no es borrar la experiencia: es **conservar el mecanismo y tirar la 
 > escribir esta misma skill: la tabla de arriba llevaba, en su primera versión, el stack y el sector
 > textuales del cliente como columna de "qué tirar" — reintroduciendo en un repo público exactamente la
 > huella digital que la skill sirve para eliminar. Lo detectó el barrido de la Fase 5 sobre el clon.
-> Describí la **clase** de dato, nunca una instancia.
+> Describe la **clase** de dato, nunca una instancia.
 
-Renombrá también los **archivos** (`cliente-case-study.md` → `case-study-<forma-del-sistema>.md`) y barré
+Renombra también los **archivos** (`cliente-case-study.md` → `case-study-<forma-del-sistema>.md`) y barre
 todas las referencias cruzadas: la mitad del trabajo está en las ~30 menciones repartidas en docs y
 scripts, no en el archivo obvio.
 
@@ -76,15 +76,15 @@ Tres opciones, con costos muy distintos. **Es una decisión del dueño, no tuya.
 | **Reescribir el historial** (raíz huérfana o `git filter-repo`) + force-push | Limpia el historial visible | Rompe todo clon existente. En GitHub, **los commits viejos siguen accesibles por su SHA directo** hasta que su GC los recoja, lo que puede no pasar nunca sin pedirlo a soporte |
 | **Solo limpiar el estado actual** | Rápido | Los datos siguen recuperables del historial para siempre |
 
-Si eligen reescribir: **dejá un tag o rama de respaldo local** apuntando al historial viejo antes de
-tocar nada, y avisá explícitamente que esas referencias locales no se deben pushear nunca.
+Si eligen reescribir: **deja un tag o rama de respaldo local** apuntando al historial viejo antes de
+tocar nada, y avisa explícitamente que esas referencias locales no se deben pushear nunca.
 
 ## Fase 4 — Higiene de repo público
 
 - [ ] `LICENSE` presente y coherente con lo que el repo redistribuye.
-- [ ] **Contenido de terceros**: ¿hay algo vendorizado? Verificá su licencia. Si es MIT, mantené la
-      atribución. Si la licencia no consta o no es OSS, **no lo redistribuyas** — enlazá al upstream y
-      dejá que el usuario lo instale.
+- [ ] **Contenido de terceros**: ¿hay algo vendorizado? Verifica su licencia. Si es MIT, mantén la
+      atribución. Si la licencia no consta o no es OSS, **no lo redistribuyas** — enlaza al upstream y
+      deja que el usuario lo instale.
 - [ ] `.gitignore` no excluye archivos que la documentación exige trackear (plantillas de config,
       `*.template.*`).
 - [ ] `README` no promete archivos, scripts o capacidades que no existen.
@@ -92,7 +92,7 @@ tocar nada, y avisá explícitamente que esas referencias locales no se deben pu
 
 ## Fase 5 — Verificar desde afuera
 
-No confíes en que el push salió bien: **cloná el remoto en un directorio limpio** y corré el barrido de la
+No confíes en que el push salió bien: **clona el remoto en un directorio limpio** y corre el barrido de la
 Fase 1 sobre el clon. Es la única comprobación que refleja lo que ve un tercero.
 
 ```bash

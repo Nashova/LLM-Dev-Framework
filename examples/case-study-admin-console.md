@@ -62,3 +62,5 @@ y el flujo de trabajo para que la opción fácil (la que un LLM apurado toma por
 correcta. El retorno concreto y verificable no es un porcentaje de aceleración — es que los cuatro tipos de
 incidente listados arriba dejaron de repetirse una vez que el patrón correspondiente quedó documentado y,
 donde fue posible, encapsulado en un script.
+
+> **Apéndice:** lo aprendido en la operación posterior de este sistema (seguridad, base de datos, procesos) está en [`case-study-admin-console-addendum.md`](case-study-admin-console-addendum.md).

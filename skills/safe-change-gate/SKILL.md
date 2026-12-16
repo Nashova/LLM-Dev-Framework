@@ -21,7 +21,7 @@ Sí, si toca alguno de estos:
 | Archivos PROTEGIDOS en `architecture.md` | Se extienden, no se modifican |
 | Cualquier cosa contra un ambiente compartido | El error no es solo tuyo |
 
-Si no toca ninguno: no necesitas esta skill, seguí adelante.
+Si no toca ninguno: no necesitas esta skill, sigue adelante.
 
 ## El checklist
 
@@ -45,7 +45,7 @@ Si no toca ninguno: no necesitas esta skill, seguí adelante.
 - [ ] ¿El script nuevo tiene el bit de ejecución (`100755`)? En `100644` falla en un clon nuevo.
 
 ### Configuración por ambiente
-- [ ] ¿Alguien propuso "compilar/procesar esto una sola vez y reusarlo en los N ambientes"? Confirmá
+- [ ] ¿Alguien propuso "compilar/procesar esto una sola vez y reusarlo en los N ambientes"? Confirma
       **primero** si la configuración por ambiente vive en runtime o está horneada en el artefacto de
       build. Si está horneada, esa optimización rompe los otros ambientes en silencio.
 - [ ] ¿El gap podría existir solo en el pipeline y no en el código? Comparar el pipeline de las 3 ramas,
@@ -55,7 +55,7 @@ Si no toca ninguno: no necesitas esta skill, seguí adelante.
 - [ ] ¿La acción borra datos, sobrescribe algo en producción, o rota una credencial compartida? Quien la
       ejecuta debe entender **exactamente qué se va a perder**, y no debe poder dispararla por accidente.
 - [ ] ¿Vas a correr por primera vez un script que suena inocuo contra algo que no sea 100% local?
-      **Leé qué hace realmente.** El nombre no es garantía: una tarea llamada "test setup" resultó hacer
+      **Lee qué hace realmente.** El nombre no es garantía: una tarea llamada "test setup" resultó hacer
       `DROP DATABASE` contra una conexión que en dos de tres ambientes no apuntaba a una base de test.
 
 ### Secretos
@@ -65,7 +65,7 @@ Si no toca ninguno: no necesitas esta skill, seguí adelante.
 
 ### Documentación en el mismo commit
 - [ ] ¿El cambio agrega/modifica una regla de negocio, una decisión operativa, o un archivo protegido?
-      Actualizá la doc correspondiente **en el mismo commit**.
+      Actualiza la doc correspondiente **en el mismo commit**.
 - [ ] Si el pre-commit avisa que tocaste algo riesgoso sin tocar ninguna doc, no ignores el aviso sin
       pensarlo dos segundos.
 

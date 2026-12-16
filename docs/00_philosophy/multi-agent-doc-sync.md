@@ -73,4 +73,4 @@ No reemplaza `persistent-memory-pattern.md` (preferencias del usuario, estado de
 — eso sigue sin tener un buen lugar en documentos de código) ni `doc-freshness-strategy.md` (la
 documentación igual puede quedar desactualizada si nadie sigue la disciplina). Resuelve específicamente la
 sincronización de **reglas de negocio y decisiones de arquitectura** entre múltiples agentes que no
-comparten memoria entre sí — no es una solución general de "mantené todo documentado siempre".
+comparten memoria entre sí — no es una solución general de "mantén todo documentado siempre".

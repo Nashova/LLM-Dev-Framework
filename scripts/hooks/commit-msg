@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Hook commit-msg: exige que cada commit cite un work item (o declare por que no tiene).
+#
+# Acepta en el mensaje: "#123", "AB#123", "ABC-123" o la frase "no-work-item: <motivo>".
+# Se configura con `git config` (por clon) o con variables de entorno:
+#   hooks.workItemRegex   regex extendida (defecto: '(^|[^A-Za-z0-9])(AB)?#[0-9]+|[A-Z][A-Z0-9]+-[0-9]+|no-work-item:')
+#   hooks.requireWorkItem "false" para desactivar el chequeo
+# No bloquea merges, reverts ni commits generados por fixup/squash.
+msg_file="$1"
+[ "$(git config --get hooks.requireWorkItem 2>/dev/null)" = "false" ] && exit 0
+first=$(head -n 1 "$msg_file")
+case "$first" in Merge\ *|Revert\ *|fixup!*|squash!*) exit 0 ;; esac
+regex=$(git config --get hooks.workItemRegex 2>/dev/null)
+[ -z "$regex" ] && regex='(^|[^A-Za-z0-9])(AB)?#[0-9]+|[A-Z][A-Z0-9]+-[0-9]+|no-work-item:'
+if ! grep -q -E "$regex" "$msg_file"; then
+    echo "commit-msg: el mensaje no cita un work item." >&2
+    echo "  Agrega una linea 'Related work items: #<id>' o 'no-work-item: <motivo>'." >&2
+    echo "  (Para desactivar en este clon: git config hooks.requireWorkItem false)" >&2
+    exit 1
+fi
+exit 0

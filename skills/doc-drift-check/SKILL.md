@@ -20,7 +20,7 @@ incluidas ramas no promovidas.
 
 **Lo que este script NO hace, y hay que saberlo**: no valida que el número de línea siga siendo el
 correcto. Una cita `auth.py:45` pasa el chequeo aunque la función se haya movido a la línea 200. Para eso
-hay que anclar contenido, no rutas — si una cita es crítica, citá el nombre del símbolo además de la línea.
+hay que anclar contenido, no rutas — si una cita es crítica, cita el nombre del símbolo además de la línea.
 
 Convenciones que el validador respeta, para citas que apuntan a algo que todavía no existe:
 
@@ -31,23 +31,23 @@ Convenciones que el validador respeta, para citas que apuntan a algo que todaví
 
 El validador ve rutas. Estas cuatro cosas solo las ve una persona leyendo:
 
-1. **Afirmaciones numéricas.** "14 patrones", "5 aplicaciones", "tres scripts". Contá los archivos reales.
+1. **Afirmaciones numéricas.** "14 patrones", "5 aplicaciones", "tres scripts". Cuenta los archivos reales.
    Es el tipo de afirmación que envejece sin que nadie lo note.
-2. **Referencias a secciones ajenas.** "ver §2 de tal documento" — abrí el documento y confirmá que §2
-   trata de lo que le atribuís. Una cita a la sección equivocada es peor que ninguna cita: manda al
+2. **Referencias a secciones ajenas.** "ver §2 de tal documento" — abre el documento y confirma que §2
+   trata de lo que le atribuyes. Una cita a la sección equivocada es peor que ninguna cita: manda al
    lector a algo irrelevante y le hace perder la confianza en el resto.
-3. **Atribuciones de estructura.** "la estructura que define tal README" — abrí ese README y confirmá que
-   efectivamente la define. Si no, o lo agregás ahí o cambiás la atribución.
-4. **Capacidades prometidas.** Si un doc dice que existe `foo.sh` en ambos sabores, verificá que los dos
-   existan. Si dice que un script valida X, leé el script y confirmá que valida X.
+3. **Atribuciones de estructura.** "la estructura que define tal README" — abre ese README y confirma que
+   efectivamente la define. Si no, o lo agregas ahí o cambias la atribución.
+4. **Capacidades prometidas.** Si un doc dice que existe `foo.sh` en ambos sabores, verifica que los dos
+   existan. Si dice que un script valida X, lee el script y confirma que valida X.
 
 ## Paso 3 — Qué hacer con lo que encontraste
 
 **Si el código y la doc se contradicen: el código manda.** La doc se corrige, no el código —salvo que la
 doc describa la intención correcta y el código tenga el bug, caso en el que es un hallazgo, no un drift.
-Distinguí los dos antes de "arreglar" nada.
+Distingue los dos antes de "arreglar" nada.
 
-Reportá cada discrepancia con archivo:línea y qué dice cada lado. Una lista de discrepancias concretas es
+Reporta cada discrepancia con archivo:línea y qué dice cada lado. Una lista de discrepancias concretas es
 accionable; "la documentación está desactualizada" no.
 
 ## Cuándo NO usar esta skill

@@ -45,6 +45,25 @@ en el comando de la prueba puntual, siguiendo la misma convención de override p
 el proyecto ya usaba para configuración no-secreta — ningún archivo trackeado se tocó, y no quedó ningún
 rastro que "revertir" después.
 
+## Rotación de claves de cifrado de datos: no es igual que rotar una contraseña
+
+Hay dos tipos de «clave» que se rotan de forma muy distinta, y confundirlos puede destruir datos:
+
+| Clave | Qué protege | Qué pasa al rotarla | Cómo se rota |
+|---|---|---|---|
+| Clave de **firma de sesión** (tokens de acceso) | La validez de los tokens emitidos | Todas las sesiones activas se invalidan: re-login global | Se cambia el valor y se acepta el re-login. Es barato. |
+| Clave de **cifrado de datos** de la aplicación (por ejemplo, la de una bóveda de credenciales) | Datos guardados cifrados en la base | **Todo lo ya cifrado queda ilegible** | Con un **plan de migración**: descifrar con la clave vieja, recifrar con la nueva, con respaldo previo y ensayo en una copia. |
+
+Reglas:
+
+1. **Nunca** cambies una clave de cifrado de datos «para rotarla» sin ese plan. Un incidente real estuvo cerca de dejar
+   inservibles todas las contraseñas guardadas por una rotación propuesta sin migración.
+2. Antes de cualquier rotación, haz un respaldo restaurable de los datos y de la clave vieja, y pruébalo (ver
+   [`backup-baseline-rollback.md`](../04_workflows/backup-baseline-rollback.md)).
+3. La decisión de rotar o no una credencial expuesta es **del responsable**, con su riesgo por escrito: rotar no es
+   gratis (puede romper integraciones) y no rotar tampoco. Ver [`secret-leak-incident-patterns.md`](secret-leak-incident-patterns.md).
+4. Declara en la documentación qué clave es de cada tipo, para que nadie rote la equivocada.
+
 ## Formato mínimo sugerido para el archivo de secretos
 
 ```json

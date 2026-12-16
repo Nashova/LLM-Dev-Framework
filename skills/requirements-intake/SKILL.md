@@ -14,7 +14,7 @@ propio, la petición vive en la cabeza de alguien o en un hilo de correo, y reap
 | Es | No es |
 |---|---|
 | Funcionalidad nueva pedida por negocio | Un bug → `incident-capture` |
-| Cambio de comportamiento que negocio decidió | Deuda técnica que vos detectaste |
+| Cambio de comportamiento que negocio decidió | Deuda técnica que tú detectaste |
 | Algo pedido y aún no entregado | Algo ya entregado → CHANGELOG |
 
 ## Paso 1 — Elegir la forma
@@ -26,7 +26,7 @@ Dos tipos, según el tamaño:
 - **`PROY-AAAA-NNN`** — iniciativa multi-fase con desglose de tareas. Plantilla:
   `docs/02_governance_templates/project-plan-template.md`.
 
-Si dudás: empezá como `REQ`. Promoverlo a `PROY` cuando se vea que no cabe en una entrega es más barato
+Si dudas: empieza como `REQ`. Promoverlo a `PROY` cuando se vea que no cabe en una entrega es más barato
 que abrir un proyecto de tres fases para algo que eran dos días.
 
 ## Paso 2 — Pedir criterio, no adivinar
@@ -35,7 +35,7 @@ Esta es la parte donde un LLM pierde más valor. Una petición de negocio casi n
 preguntas faltantes **no tienen respuesta técnica correcta**. Adivinar se siente productivo y cuesta una
 ronda entera de retrabajo.
 
-Preguntá explícitamente, **con opciones concretas**, todo lo que caiga en estas categorías:
+Pregunta explícitamente, **con opciones concretas**, todo lo que caiga en estas categorías:
 
 - **Alcance**: ¿aplica a todos los casos o solo a algunos? ¿A qué usuarios/roles?
 - **Casos límite**: ¿qué pasa si el valor no cabe, si el registro no existe, si llega vacío?
@@ -43,8 +43,8 @@ Preguntá explícitamente, **con opciones concretas**, todo lo que caiga en esta
   archivo, un reporte)?
 - **Visibilidad del error**: ¿un caso rechazado debe seguir apareciendo en el reporte, o se omite?
 
-> Regla del framework: si la decisión es puramente técnica (qué índice, qué nombre de función), decidí y
-> seguí. Si afecta lo que el usuario ve, el comportamiento en un caso límite, o el alcance de lo que se va
+> Regla del framework: si la decisión es puramente técnica (qué índice, qué nombre de función), decide y
+> sigue. Si afecta lo que el usuario ve, el comportamiento en un caso límite, o el alcance de lo que se va
 > a construir, **preguntala** — con opciones, no en abstracto.
 
 ## Paso 3 — Criterios de aceptación verificables
@@ -55,7 +55,7 @@ o "que sea rápido", todavía no es un criterio.
 
 ## Paso 4 — Estado y prioridad los define negocio
 
-La priorización MoSCoW (`Must` / `Should` / `Could` / `Won't`) **la decide negocio, no vos**. Si nadie la
+La priorización MoSCoW (`Must` / `Should` / `Could` / `Won't`) **la decide negocio, no tú**. Si nadie la
 definió, el requerimiento queda sin priorizar y eso es información honesta — no le pongas `Should` por
 defecto para que la tabla se vea completa.
 
@@ -65,7 +65,7 @@ defecto para que la tabla se vea completa.
 `architecture.md`, linkealo; no lo copies. Un dato copiado en dos lugares se desincroniza, y después nadie
 sabe cuál manda.
 
-Si el equipo usa un gestor externo (ClickUp, Jira, Asana), exportá con
+Si el equipo usa un gestor externo (ClickUp, Jira, Asana), exporta con
 `docs/02_governance_templates/clickup-jira-task-export-template.csv`. El registro en el repo sigue siendo
 la fuente de verdad de **la especificación**; el gestor externo lleva el estado de ejecución.
 

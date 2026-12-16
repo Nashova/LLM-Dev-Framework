@@ -17,12 +17,12 @@ powershell -File scripts/ship.ps1 -Message "mensaje" [-Deploy] [-NoPr] [-Base ma
 
 ## Antes de invocarlo
 
-1. **Corré `safe-change-gate`** si el cambio toca algo riesgoso. `ship` corre los chequeos mecánicos, no
+1. **Corre `safe-change-gate`** si el cambio toca algo riesgoso. `ship` corre los chequeos mecánicos, no
    el criterio.
-2. **Revisá qué se va a incluir.** `ship` hace `git add -A`. Corré `git status` y mirá la lista: un
+2. **Revisa qué se va a incluir.** `ship` hace `git add -A`. Corre `git status` y mira la lista: un
    archivo de secretos, un dump de base, un `.env`, un binario de 200 MB o un archivo temporal entran
    igual de fácil que el código que querías subir.
-3. **Escribí el mensaje de commit primero.** La primera línea se convierte en el título del PR.
+3. **Escribe el mensaje de commit primero.** La primera línea se convierte en el título del PR.
 
 ## Reglas de despliegue por ambiente
 
@@ -41,12 +41,12 @@ Si `--deploy` apunta a producción y nadie te lo pidió explícitamente **en est
 
 ## Cuando falla
 
-- **`safety-check` falla** → no lo puentees, no uses `--no-verify`. Arreglá lo que reportó. El chequeo
+- **`safety-check` falla** → no lo puentees, no uses `--no-verify`. Arregla lo que reportó. El chequeo
   existe porque cada uno de sus ítems atrapó una regresión real.
-- **Falta `_config.sh`/`_config.ps1`** → copiá la plantilla `_config.template.*` y llená las variables.
-- **El PR no se crea** → revisá que el proveedor de git se detecte bien y que el token esté en el archivo
+- **Falta `_config.sh`/`_config.ps1`** → copia la plantilla `_config.template.*` y llena las variables.
+- **El PR no se crea** → revisa que el proveedor de git se detecte bien y que el token esté en el archivo
   de secretos local. Con Bitbucket, el framework **no** implementa la creación de PR y falla
-  explícitamente: creá el PR a mano, no asumas que se creó.
+  explícitamente: crea el PR a mano, no asumas que se creó.
 - **Nada que commitear** → `ship` sale en 0 con el árbol limpio. Si esperabas cambios, algo no se guardó.
 
 ## Antipatrones

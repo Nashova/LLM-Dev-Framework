@@ -10,6 +10,65 @@ framework aplicándose a sí mismo la misma regla.
 
 ## [No liberado]
 
+### Agregado — actualización de proceso y flujos de trabajo (lo aprendido operando con asistentes de IA)
+
+Esta actualización incorpora, ya anonimizado, lo aprendido en varios proyectos reales trabajados de punta a
+punta con asistentes de IA: el flujo de cambio trazable, la revisión y fusión de PR, las promociones entre
+ambientes, el diagnóstico de producción, las pruebas comparativas, el control de sprint y la economía de
+contexto, además de los incidentes que dieron origen a cada regla.
+
+- **`docs/04_workflows/`** (carpeta nueva, 23 flujos + índice por situación): `traceable-change-flow`,
+  `pr-review-and-merge`, `work-items-and-estimation`, `sprint-control`, `tracker-sync`, `release-promotion`,
+  `protected-branch-policies`, `ci-pipeline-decisions`, `production-incident-diagnosis`,
+  `post-release-validation`, `acceptance-testing-pre-production`, `ui-parity-testing`, `equivalence-testing`,
+  `performance-investigation`, `test-data-and-environments`, `discovery-stage`, `backup-baseline-rollback`,
+  `recurring-automation`, `new-module-playbook`, `knowledge-base-operations`, `user-manuals-process`,
+  `onboarding-new-developer` y `release-communications`.
+- **`docs/00_philosophy/`** (+4 principios, de 7 a 11): `authorization-and-autonomy` (autorización por acción y alcance
+  exacto), `token-economy-and-context` (dónde se va el contexto y cómo ahorrarlo), `honest-reporting-and-verification`
+  (declarar lo no verificado, errores propios, verificadores que se prueban) y `session-continuity` (handoff, prompt de
+  arranque, memoria como fotografía).
+- **`docs/03_architecture_patterns/`** (+25 patrones, total 51 junto con los 26 previos): `ratchet-linter-baseline`,
+  `protected-files-protocol`, `module-independence-and-3d-mapping`, `llm-entry-file-design`,
+  `silent-failure-antipatterns`, `save-status-zero-verification`, `background-jobs-heartbeat`, `dev-only-mock-auth`,
+  `external-integration-safety`, `rbac-extensions`, `test-suite-hygiene`, `double-submit-and-locking`,
+  `data-and-query-pitfalls`, `ui-design-rules-as-code`, `session-and-token-security`, `deployment-hazards-catalog`,
+  `shared-host-operations`, `db-engine-migration`, `migration-chain-hygiene`, `secret-leak-incident-patterns`,
+  `scheduled-tasks-with-side-effects`, `corporate-network-pitfalls`, `windows-shell-pitfalls`,
+  `limited-machine-discipline` y `dev-environment-reproducibility`.
+- **`docs/02_governance_templates/`** (+24 plantillas, de 11 a 35): diagnóstico de incidente, discovery, especificación
+  para quien construye, plan de migración por olas, plan y resultados de aceptación, plan y resultados de comparación
+  integral, revisión visual, informe de prototipo, revisión por lectura, auditoría de seguridad, paquete de medición de
+  carga, evaluación de infraestructura, inventario de herramientas heredadas, handoff de sesión, prompt de arranque,
+  descripción de PR, work item, registro de reglas de negocio, bitácora, lista de problemas conocidos, comunicado de
+  cambios y registro de decisiones. El catálogo del README de la carpeta las enlaza con su flujo.
+- **`docs/05_reference/`** (carpeta nueva): `incident-catalog` (292 incidentes anonimizados con síntoma, causa
+  raíz, regla y enlace, agrupados en doce temas), `lessons-by-theme` (las reglas de mayor valor por tema) y `glossary`.
+- **`skills/`** (+13 skills, total 23 junto con las 10 previas): `production-readonly-diagnosis`, `release-promotion`,
+  `ui-parity-validation`, `session-handoff`, `token-economy`, `work-item-hygiene`, `pr-flow`, `knowledge-capture`,
+  `acceptance-testing`, `discovery-first`, `backup-before-risk`, `windows-shell-safety` y `authorization-boundaries`.
+  `install-skills` las toma automáticamente.
+- **`scripts/`** (herramientas nuevas, sin dependencias externas y probadas): `file-map.py` (mapa de archivos grandes),
+  `patchlib.py` (parches con ancla única), `ratchet.py` (linter con línea base), `compact-run.ps1`/`.sh` (salida
+  compacta con el código real), `release-diff.ps1`/`.sh`, `repo-sync-check.ps1`/`.sh`, `run-remote.ps1`/`.sh` y
+  `setup-git-hooks.ps1`/`.sh` con los hooks `commit-msg` y `pre-push` en `scripts/hooks/`.
+- **`examples/`**: caso D (promoción entre ambientes en un ecosistema de varios repositorios), caso E (migración de
+  un framework de interfaz con pruebas comparativas) y un apéndice del caso A con su operación posterior.
+- **`AGENT_GUIDE.md`**: tabla de herramientas adicionales y once ítems nuevos en el checklist previo a actuar.
+  **`README.md`**, **`README.en.md`**, **`docs/01_bootstrap/new-project-checklist.md`** y **`scripts/README.md`** actualizados.
+
+### Cambiado — actualización de proceso
+
+- **`proxy-dns-cache-invalidation`**: nuevo matiz. Reiniciar el proxy en cada despliegue tumba el tráfico; la solución de
+  fondo es un nombre estable con red del host, y el reinicio queda como plan B. Distingue el 502 por caché DNS del 502
+  por un contenedor nuevo en bucle de reinicio (conservando además la nota de `TUNNEL_ORIGIN_CERT` con `sudo`).
+- **`secrets-management`**: nueva sección sobre rotación de claves de cifrado de datos (no es igual que rotar una
+  contraseña; exige plan de migración) y quién decide rotar.
+- **Idioma:** pasada de español neutro (tuteo) sobre los documentos existentes: se eliminó el voseo y los
+  coloquialismos regionales.
+- **`.gitattributes`**: los hooks de `scripts/hooks/` y los `.py` quedan en LF.
+- **Recuentos** actualizados tras fusionar ambos bloques de mejoras (**23 skills**, **51 patrones**, **35 plantillas**).
+
 ### Agregado — patrones de UX natural, empaquetado desktop, medios autenticados y skill `ux-design-audit`
 
 Lecciones anonimizadas destiladas de proyectos reales con interfaz gráfica, aplicaciones de escritorio compiladas, bandejas omnicanal en tiempo real y automatización sobre túneles:

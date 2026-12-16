@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Hook pre-push: bloquea el push directo a ramas protegidas (todo entra por rama de trabajo + PR).
+#
+# Configuracion:
+#   hooks.protectedBranches  lista separada por espacios (defecto: "main master staging development")
+#   ALLOW_PROTECTED_PUSH=1   salida de emergencia: exige ademas PUSH_REASON="<motivo>" que queda en pantalla
+# El servidor tambien debe tener la politica de rama: este hook solo evita el error accidental antes de salir.
+protected=$(git config --get hooks.protectedBranches 2>/dev/null)
+[ -z "$protected" ] && protected="main master staging development"
+while read -r local_ref local_sha remote_ref remote_sha; do
+    [ -z "$remote_ref" ] && continue
+    branch="${remote_ref#refs/heads/}"
+    for p in $protected; do
+        if [ "$branch" = "$p" ]; then
+            if [ "${ALLOW_PROTECTED_PUSH:-0}" = "1" ] && [ -n "${PUSH_REASON:-}" ]; then
+                echo "pre-push: push directo a '$branch' permitido por excepcion: $PUSH_REASON" >&2
+                continue
+            fi
+            echo "pre-push: bloqueado el push directo a la rama protegida '$branch'." >&2
+            echo "  Abre un PR desde una rama de trabajo. Emergencia: ALLOW_PROTECTED_PUSH=1 PUSH_REASON='motivo' git push" >&2
+            exit 1
+        fi
+    done
+done
+exit 0

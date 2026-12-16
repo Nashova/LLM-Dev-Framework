@@ -16,7 +16,7 @@ del modelo**:
 | **Plantillas y checklists** | Casi no | Llenar campos definidos es mucho más fácil que redactar desde cero. |
 | **Juicio** (elegir diseño, detectar causa raíz, saber cuándo preguntar) | **Sí, mucho** | Es exactamente lo que un modelo chico no tiene. |
 
-De ahí sale la estrategia completa: **maximizá la proporción del trabajo que hacen los dos primeros**.
+De ahí sale la estrategia completa: **maximiza la proporción del trabajo que hacen los dos primeros**.
 Un proyecto donde el 70% de las operaciones repetitivas están encapsuladas en scripts es un proyecto
 donde un modelo chico rinde casi como uno grande. Un proyecto donde todo depende de que el modelo
 reconstruya el procedimiento cada vez, no.
@@ -37,21 +37,21 @@ Aproximado y dependiente del modelo concreto, pero útil para calibrar:
 
 ## La escalera de degradación
 
-Cuando bajás de modelo, aplicá estos peldaños **en orden**. Cada uno compra calidad a cambio de más
+Cuando bajas de modelo, aplica estos peldaños **en orden**. Cada uno compra calidad a cambio de más
 intervención tuya:
 
-### 1. Reducí el contexto (el de mayor retorno)
+### 1. Reduce el contexto (el de mayor retorno)
 
 Un modelo chico con demasiado contexto no es más informado: **pierde la instrucción original**. No le pases
 el repo ni el `AGENT_GUIDE.md` completo. Pasale la sección específica, de 5 a 20 líneas.
 
-Regla práctica: si el contexto no cabe cómodamente en un tercio de la ventana, es demasiado. Y verificá la
+Regla práctica: si el contexto no cabe cómodamente en un tercio de la ventana, es demasiado. Y verifica la
 ventana **real** configurada — en Ollama, `num_ctx` suele estar por debajo de la del modelo, y el síntoma
 es que "olvida" instrucciones sin ningún error visible.
 
 ### 2. Un paso por turno, con criterio de terminado mecánico
 
-Mal: *"agregá autenticación"*. Bien (ejemplo): *"en `src/routes.py`, agregá el decorador `@requires_auth` a las tres
+Mal: *"agrega autenticación"*. Bien (ejemplo): *"en `src/routes.py`, agrega el decorador `@requires_auth` a las tres
 funciones que empiezan con `admin_`. Nada más. Terminaste cuando `grep -c '@requires_auth' src/routes.py`
 devuelve 3."*
 
@@ -70,14 +70,14 @@ redactando el mismo documento desde cero produce algo genérico y probablemente 
 
 ### 5. Verificación externa después de cada paso
 
-No le pidas que se auto-verifique: no es confiable. Verificá vos, o con un script, antes de darle el paso
+No le pidas que se auto-verifique: no es confiable. Verifica tú, o con un script, antes de darle el paso
 siguiente. Un error no detectado en el paso 2 se amplifica en los pasos 3 a 8.
 
 ### 6. Dale permiso explícito para no saber
 
 Un modelo chico **no va a preguntar por su cuenta** — va a inventar. Hay que darle el formato:
 
-> Si algo no está claro, respondé exactamente `NECESITO ACLARACION: <qué>` y detenete. No adivines.
+> Si algo no está claro, responde exactamente `NECESITO ACLARACION: <qué>` y detente. No adivines.
 
 Es la instrucción de una línea con mejor retorno de todas. Sin ella, la ambigüedad se resuelve con una
 alucinación plausible; con ella, se resuelve con una pregunta.
@@ -117,15 +117,15 @@ que el modelo grande prepare ese plan en el formato correcto.
 Ver [`llm-setup-guide.md`](../01_bootstrap/llm-setup-guide.md), sección **Modelos locales**. Dos cosas que
 importan más que el resto:
 
-1. **Instalá pocas skills, no las nueve.** Para un modelo local arrancá con
+1. **Instala pocas skills, no todas.** Para un modelo local arranca con
    `small-model-handoff`, `safe-change-gate` y `verify-before-claiming`. El playbook completo compite con
    la tarea real por contexto.
 2. **Continue.dev con Ollama detrás** es la mejor combinación: tiene activación por descripción, así que
-   con 14B o más las skills se cargan solas y no tenés que pegar el playbook a mano.
+   con 14B o más las skills se cargan solas y no tienes que pegar el playbook a mano.
 
 ## El criterio para saber si está funcionando
 
-No es "el modelo escribe código lindo". Es: **¿el entregable pasa las mismas verificaciones mecánicas que
+No es "el modelo escribe código elegante". Es: **¿el entregable pasa las mismas verificaciones mecánicas que
 pasaría con un modelo grande?**
 
 ```bash

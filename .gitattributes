@@ -4,3 +4,7 @@
 # primer chequeo de safety-check.ps1/.sh. El framework se aplica a si mismo
 # la misma regla que documenta.
 *.sh text eol=lf
+
+# Hooks de git: bash, deben quedar en LF
+scripts/hooks/* text eol=lf
+*.py text eol=lf

@@ -53,6 +53,19 @@ Ver `docs/03_architecture_patterns/rbac-cascade.md` del framework LLM-Dev-Framew
 | `./scripts/test.sh [--target ...]` | <!-- TODO: este script lo crea cada proyecto segun su stack de pruebas -- el framework no lo provee. Ver docs/01_bootstrap/new-project-checklist.md --> Suite de tests. |
 | `./scripts/ship.sh -m "mensaje" [--deploy] [--no-pr]` | Flujo completo: safety-check → commit → (opcional) deploy → push → crea/actualiza PR. Ver `scripts/ship.sh` del framework -- detecta el proveedor de git (GitHub/GitLab/Azure DevOps/Bitbucket) y usa la API REST correspondiente, no asume un solo `gh`-style CLI. |
 
+Herramientas adicionales del framework (todas sin dependencias externas; detalle en `scripts/README.md`):
+
+| Comando | Para qué |
+|---|---|
+| `python scripts/file-map.py <archivo>` | Mapa de un archivo grande (funciones, clases, encabezados con rangos de línea) para leer solo el tramo necesario. Ver `docs/00_philosophy/token-economy-and-context.md`. |
+| `python scripts/patchlib.py` (biblioteca) | Parches con ancla única, que falla si el ancla no existe o es ambigua, en vez de editar con heredocs. |
+| `python scripts/ratchet.py --rules <reglas.json> --baseline <base.json>` | Linter con línea base: bloquea solo violaciones nuevas. Ver `docs/03_architecture_patterns/ratchet-linter-baseline.md`. |
+| `scripts/compact-run.sh -- <comando>` | Corre un comando ruidoso y devuelve solo código de salida, cola y líneas de fallo. |
+| `scripts/release-diff.sh` | Qué arrastra una promoción entre ramas de ambiente (solo lectura). |
+| `scripts/repo-sync-check.sh` | Estado de sincronización del repo raíz y de los repos que orquesta (nunca hace push ni merge). |
+| `scripts/setup-git-hooks.sh` | Activa los hooks `commit-msg` (work item obligatorio) y `pre-push` (sin push directo a ramas protegidas). |
+| `scripts/run-remote.sh --target ... --file x` | Ejecuta un archivo en una máquina remota por stdin; el código nunca viaja como argumento. |
+
 **Nunca edites código y hagas `git commit` a mano si el script de ship puede hacerlo** — el safety-check existe precisamente para atrapar el tipo de regresión que un humano o un LLM apurado no ve (line endings que rompen un container, sintaxis rota, documentación que quedó desincronizada).
 
 ## Reglas de despliegue por ambiente
@@ -102,6 +115,17 @@ como reglas que no aplican -- un checklist con ítems irrelevantes se deja de le
 - ¿Vas a ejecutar por primera vez un script/tarea que suena inocuo ("setup", "seed", "reset", "limpieza") contra un ambiente que no sea 100% local y descartable? → lee qué hace realmente antes de correrlo. El nombre no es garantía — un hallazgo real: una tarea llamada "test setup" resultó hacer `DROP DATABASE` contra una conexión que en dos de tres ambientes apuntaba a datos reales de un tercero, porque nunca se aprovisionó una base de test dedicada.
 - ¿Vas a recomendar o construir sobre algo porque "está en el código, conectado y funcional"? → eso no es lo mismo que "está en uso operativo real". Verifícalo con el usuario antes de asumirlo — ver `docs/00_philosophy/collaboration-style.md` §8.
 - ¿Alguien (tú mismo en un turno anterior, otro LLM, tu propia memoria persistente) propuso "hacer/compilar esto una sola vez y reusarlo en los N ambientes"? → si el proyecto promueve por rama y no solo por variable de entorno, confirma primero si la configuración por ambiente vive en runtime o compilada en el artefacto — ver `docs/03_architecture_patterns/branch-per-environment-config.md`.
+- ¿Vas a leer un archivo de más de ~300 líneas? → corre primero `scripts/file-map.py` y lee solo el tramo; el costo de contexto se paga en cada turno (`docs/00_philosophy/token-economy-and-context.md`).
+- ¿Un comando va a producir mucha salida o tardar? → córrelo con `scripts/compact-run.*` (en segundo plano) y no lo sondees; espera la notificación de fin.
+- ¿Vas a cambiar algo y entregarlo? → sigue el flujo trazable (work item → rama → commit que lo cita → PR → verificación) de `docs/04_workflows/traceable-change-flow.md`. Los hooks de `scripts/setup-git-hooks.*` lo hacen cumplir en cada clon.
+- ¿Hay que promover una rama de ambiente a la siguiente (liberar)? → corre `scripts/release-diff.*` antes de prometer «liberar solo el cambio X» y sigue `docs/04_workflows/release-promotion.md`: la promoción arrastra todo lo pendiente.
+- ¿Diagnosticas un error de producción? → solo lectura, desde la evidencia (`docs/04_workflows/production-incident-diagnosis.md`); no extraigas ni imprimas credenciales para «probar».
+- ¿Vas a afirmar que algo funciona, que está desplegado o que un PR está fusionado? → verifica el estado real y declara qué NO verificaste (`docs/00_philosophy/honest-reporting-and-verification.md`). El 200 de una API no es el merge; una notificación no es una respuesta del usuario.
+- ¿La acción exige una autorización (escribir en el gestor de trabajo, enviar un mensaje, tocar producción, aprobar un PR)? → la autorización es por acción y por alcance exacto; no se hereda ni se extiende (`docs/00_philosophy/authorization-and-autonomy.md`).
+- ¿Cambia algo que depende del usuario (menús, permisos, preferencias, carga de datos)? → evalúalo para TODOS los tipos de sesión, no solo el que estás probando, y no uses un identificador interno como condición para cargar algo.
+- ¿Una operación de guardado o una llamada devuelve «éxito» pero el usuario ve otra cosa (status 0, timeout del navegador, respuesta vacía)? → ver `docs/03_architecture_patterns/save-status-zero-verification.md` y `silent-failure-antipatterns.md` antes de decir que «el sistema funciona».
+- ¿Vas a ejecutar en Windows un comando con comillas anidadas, redirecciones o varias capas de shell? → escribe un archivo y ejecútalo (`docs/03_architecture_patterns/windows-shell-pitfalls.md`); el código nunca viaja como argumento.
+- ¿Retomas una sesión o la vas a pasar a otra persona/modelo? → usa el prompt de arranque y el handoff de `docs/00_philosophy/session-continuity.md`; la memoria es una fotografía, verifica antes de construir sobre ella.
 
 ## Si algo está roto y no sabes por dónde empezar
 

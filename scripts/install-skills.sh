@@ -45,7 +45,7 @@ done
 
 if [ -z "$SKILLS_DIR" ] || [ ! -d "$SKILLS_DIR" ]; then
     echo "ERROR: no encontre el directorio skills/ junto a scripts/." >&2
-    echo "  Corré este script desde el repo del framework." >&2
+    echo "  Corre este script desde el repo del framework." >&2
     exit 1
 fi
 
@@ -109,7 +109,7 @@ if [ -n "$ONLY_SKILLS" ]; then
         if [ -f "$SKILLS_DIR/$r/SKILL.md" ]; then
             SELECTED+=("$r")
         else
-            echo "ERROR: la skill '$r' no existe. Corré --list para ver las disponibles." >&2
+            echo "ERROR: la skill '$r' no existe. Corre --list para ver las disponibles." >&2
             exit 1
         fi
     done
@@ -134,7 +134,7 @@ write_guarded() {
     # tratara sus propios archivos como ajenos.
     if [ -f "$dest" ] && ! grep -qF "GENERADO POR install-skills" "$dest"; then
         if [ "$FORCE" -eq 0 ]; then
-            echo "  [OMITIDO] $leaf ya existe y no lo generó este script. Usá --force para reemplazarlo."
+            echo "  [OMITIDO] $leaf ya existe y no lo generó este script. Usa --force para reemplazarlo."
             SKIPPED=$((SKIPPED + 1))
             return 0
         fi
@@ -227,12 +227,12 @@ emit_playbook() {
 # Playbook de skills — $(basename "$TARGET")
 
 Este archivo concentra las skills del framework para herramientas que no tienen soporte nativo de
-skills. **Cómo usarlo**: leé la tabla de ruteo, identificá si la tarea actual encaja en alguna fila y,
-si encaja, leé esa sección completa antes de actuar. Si ninguna aplica, seguí normalmente.
+skills. **Cómo usarlo**: lee la tabla de ruteo, identifica si la tarea actual encaja en alguna fila y,
+si encaja, lee esa sección completa antes de actuar. Si ninguna aplica, sigue normalmente.
 
 ## Tabla de ruteo
 
-| Si la tarea es... | Leé la sección |
+| Si la tarea es... | Lee la sección |
 |---|---|"
 
     local name desc
@@ -269,15 +269,15 @@ install_for_tool() {
         continue) for name in "${SELECTED[@]}"; do emit_continue "$name" "$SKILLS_DIR/$name/SKILL.md"; done ;;
         gemini)
             emit_playbook "$TARGET/.gemini/skills-playbook.md"
-            echo "  NOTA: agregá a tu GEMINI.md la linea:  @.gemini/skills-playbook.md"
+            echo "  NOTA: agrega a tu GEMINI.md la linea:  @.gemini/skills-playbook.md"
             ;;
         codex)
             emit_playbook "$TARGET/.agent-skills-playbook.md"
-            echo "  NOTA: referenciá el playbook desde tu AGENTS.md."
+            echo "  NOTA: referencia el playbook desde tu AGENTS.md."
             ;;
         generic)
             emit_playbook "$TARGET/LLM_PLAYBOOK.md"
-            echo "  NOTA: pegá este archivo como system prompt, o pasalo como contexto al modelo local."
+            echo "  NOTA: pega este archivo como system prompt, o pásalo como contexto al modelo local."
             ;;
         *)
             echo "ERROR: herramienta no reconocida: $tool" >&2
@@ -304,5 +304,5 @@ fi
 echo ""
 echo "Resumen: $WRITTEN escritos, $SKIPPED omitidos, $BACKED respaldados."
 if [ "$SKIPPED" -gt 0 ]; then
-    echo "Hubo archivos preexistentes que se dejaron intactos. Revisá la lista de arriba."
+    echo "Hubo archivos preexistentes que se dejaron intactos. Revisa la lista de arriba."
 fi

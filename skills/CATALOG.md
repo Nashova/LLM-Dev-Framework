@@ -5,16 +5,16 @@ Skills de terceros que complementan bien este framework, agrupadas por para qué
 > **Este framework no las redistribuye.** Cada fila apunta al repositorio upstream con su licencia
 > verificada. La razón es doble: (a) redistribuir contenido de terceros en un repo MIT exige respetar y
 > propagar su licencia, y varias de las skills que circulan no declaran ninguna; (b) upstream se
-> actualiza y una copia vendorizada envejece en silencio. Instalá desde la fuente.
+> actualiza y una copia vendorizada envejece en silencio. Instala desde la fuente.
 >
-> **Antes de adoptar cualquier skill de esta lista o de fuera de ella**: verificá su licencia contra el
+> **Antes de adoptar cualquier skill de esta lista o de fuera de ella**: verifica su licencia contra el
 > repo real, no contra este catálogo ni contra el resumen de una búsqueda. Un resumen de búsqueda web
 > puede enumerar archivos que no existen — ver
 > [`verify-before-claiming`](verify-before-claiming/SKILL.md).
 
 ## Cómo instalar una skill externa
 
-La mayoría de los repos de skills siguen la convención `<repo>/skills/<nombre>/SKILL.md`. Copiá **solo la
+La mayoría de los repos de skills siguen la convención `<repo>/skills/<nombre>/SKILL.md`. Copia **solo la
 carpeta de la skill** que te interesa, no el repo entero:
 
 ```bash
@@ -22,7 +22,7 @@ git clone --depth 1 https://github.com/<autor>/<repo> /tmp/skills-upstream
 cp -r /tmp/skills-upstream/skills/<nombre> .claude/skills/<nombre>
 ```
 
-Dejá una nota de procedencia junto a la copia (`_source.md` con repo, versión/commit y licencia). Sin eso,
+Deja una nota de procedencia junto a la copia (`_source.md` con repo, versión/commit y licencia). Sin eso,
 en seis meses nadie sabe de dónde salió ni si tiene actualizaciones — y si el repo es público, tampoco si
 se está cumpliendo su licencia.
 
@@ -69,7 +69,7 @@ es exactamente lo que Testcontainers previene.
 | [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) | Audita UI contra el checklist de Vercel (a11y, forms, touch, spacing, dark mode, i18n). Stack-agnóstico | MIT |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Referencia de reglas UI/UX priorizadas | MIT |
 
-**Ojo con el solapamiento**: las skills de *construir* frontend compiten entre sí — elegí una por
+**Ojo con el solapamiento**: las skills de *construir* frontend compiten entre sí — elige una por
 proyecto, no tres, o el modelo recibe tres criterios contradictorios. Las de *auditar* código ya escrito
 son complementarias y se pueden acumular.
 
@@ -82,13 +82,13 @@ Todas aplican **solo si el proyecto tiene una SPA**. Ver la sección de alcance 
 |---|---|---|
 | [agent-skills-context-engineering](https://github.com/agent-skills/context-engineering) | 18 sub-skills para construir agentes: context engineering, patrones multi-agente, sistemas de memoria, diseño de herramientas | MIT |
 
-Relevante si tu proyecto **es** un sistema de agentes. Si sólo usás un LLM para desarrollar, no aplica.
+Relevante si tu proyecto **es** un sistema de agentes. Si sólo usas un LLM para desarrollar, no aplica.
 
 ## Lo que deliberadamente NO está en este catálogo
 
 | Qué | Por qué |
 |---|---|
-| Skills sin licencia declarada | Sin licencia no hay permiso de redistribución, y muchas veces tampoco de uso comercial. Si querés usar una, pedile al autor que declare licencia. |
+| Skills sin licencia declarada | Sin licencia no hay permiso de redistribución, y muchas veces tampoco de uso comercial. Si quieres usar una, pídele al autor que declare licencia. |
 | `frontend-design` del repo `anthropics/claude-code` | Cubierta por los Términos Comerciales de Anthropic, no por una licencia OSS. Usable desde la herramienta, **no** redistribuible. |
 | Skills de proceso interno / de cliente | Un flujo operativo atado a una empresa concreta (su correo, su gestor de tareas, su nomenclatura) no es reusable y filtra información. Vive en el repo privado de esa organización, no acá. |
 | Frameworks de 40 MB con SDK y CLI propios | Adoptarlos es un compromiso mayor que el framework entero. Evaluables, no recomendables por defecto. |
